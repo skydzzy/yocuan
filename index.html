@@ -313,6 +313,31 @@
   .feature{transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
   .feature:hover{transform:translateY(-5px) rotate(-.6deg)}
   .hero-card{transition:transform .25s ease}
+  /* ===== Tata letak sederhana & tertata ===== */
+  .wrap{max-width:980px}
+  .hero{padding-top:18px}
+  .hero-card{padding:24px 22px;margin-top:18px}
+  .mascot svg{width:96px;height:96px}
+  h1{font-size:clamp(28px,5vw,44px)}
+  .grid{grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:14px;margin:18px 0 8px}
+  .feature{padding:18px}
+  .tool-card{cursor:pointer}
+  .tool-card:focus-visible{outline:3px solid #ffe600;outline-offset:3px}
+  .tool-card.hide{display:none}
+  .persona-tag{display:inline-block;margin-top:12px;font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#8ff5ff;border:1px solid #26356e;border-radius:999px;padding:3px 10px;background:rgba(0,229,255,.08)}
+  .tool-search{max-width:520px;margin:14px auto 0}
+  .tool-search input{text-align:center;border-radius:999px}
+  section.tool{margin:18px 0;padding:24px}
+  h2.section-title{margin-top:38px}
+  @media (max-width:560px){
+    .hero-card{padding:20px 16px}
+    .mascot svg{width:82px;height:82px}
+    nav button{padding:7px 12px}
+    .grid{grid-template-columns:1fr 1fr;gap:10px}
+    .feature{padding:14px}
+    .feature h3{font-size:16px}
+    .feature p{font-size:13.5px}
+  }
   @media (prefers-reduced-motion: reduce){
     #boot{display:none}
     #matrix{display:none}
@@ -350,14 +375,10 @@
   <div class="wrap bar">
     <a class="logo" href="#" id="logoHome"><span class="coin">Rp</span>YoCuan</a>
     <nav id="mainNav">
-      <button type="button" data-target="tool-hook" class="active">Hook &amp; Caption</button>
-      <button type="button" data-target="tool-prompt">Prompt Video AI</button>
-      <button type="button" data-target="tool-clip">Rencana Clip</button>
-      <button type="button" data-target="tool-komisi">Kalkulator Komisi</button>
-      <button type="button" data-target="tool-youtube">Studio YouTube</button>
-      <button type="button" data-target="tool-subtitle">Subtitle Clipper</button>
-      <button type="button" data-target="tool-invoice">Invoice Freelancer</button>
-      <button type="button" data-target="tool-tarif">Kalkulator Tarif</button>
+      <button type="button" data-scroll="toolsSection" class="active">Tools</button>
+      <button type="button" data-scroll="tool-hook">Mulai</button>
+      <button type="button" data-scroll="contohSection">Contoh</button>
+      <button type="button" data-scroll="faqSection">FAQ</button>
     </nav>
   </div>
 </header>
@@ -410,46 +431,68 @@
    </div>
   </div>
 
-  <div class="grid">
-    <div class="feature">
+  <h2 class="section-title" id="toolsSection">Pilih tool-mu</h2>
+  <p class="section-sub">Delapan tool gratis untuk YouTuber, freelancer, clipper, dan affiliator. Saring menurut kebutuhanmu, lalu ketuk kartunya.</p>
+  <div class="chips persona-filter" id="personaFilter" style="justify-content:center;margin-top:18px">
+    <button type="button" class="chip active" data-persona="semua">Semua</button>
+    <button type="button" class="chip" data-persona="youtuber">▶️ YouTuber</button>
+    <button type="button" class="chip" data-persona="clipper">✂️ Clipper</button>
+    <button type="button" class="chip" data-persona="freelancer">💼 Freelancer</button>
+    <button type="button" class="chip" data-persona="affiliator">🎣 Affiliator</button>
+  </div>
+  <div class="tool-search">
+    <input id="toolSearch" type="search" placeholder="Cari tool... cth: invoice, subtitle, judul" autocomplete="off" aria-label="Cari tool">
+  </div>
+  <p class="note" id="toolCount" style="text-align:center;margin-top:10px">Menampilkan 8 tool</p>
+
+  <div class="grid" id="toolsGrid">
+    <div class="feature tool-card" data-open="tool-hook" data-personas="affiliator clipper" tabindex="0" role="button" aria-label="Buka tool">
       <div class="icon">🎣</div>
       <h3>Hook 3 detik pertama</h3>
       <p>Lima pilihan kalimat pembuka plus caption lengkap dengan pengungkapan affiliate yang jujur.</p>
+      <span class="persona-tag">Affiliator · Clipper</span>
     </div>
-    <div class="feature">
+    <div class="feature tool-card" data-open="tool-prompt" data-personas="affiliator youtuber clipper" tabindex="0" role="button" aria-label="Buka tool">
       <div class="icon">🎬</div>
       <h3>Prompt video AI</h3>
       <p>Prompt bahasa Inggris siap tempel untuk generator video AI, lengkap dengan negative prompt.</p>
+      <span class="persona-tag">Affiliator · YouTuber · Clipper</span>
     </div>
-    <div class="feature">
+    <div class="feature tool-card" data-open="tool-clip" data-personas="clipper youtuber" tabindex="0" role="button" aria-label="Buka tool">
       <div class="icon">✂️</div>
       <h3>Rencana clip vertikal</h3>
       <p>Pecah video panjang jadi daftar potongan 30–60 detik dengan penanda waktu yang rapi.</p>
+      <span class="persona-tag">Clipper · YouTuber</span>
     </div>
-    <div class="feature">
+    <div class="feature tool-card" data-open="tool-komisi" data-personas="affiliator" tabindex="0" role="button" aria-label="Buka tool">
       <div class="icon">🧮</div>
       <h3>Hitungan komisi</h3>
       <p>Tahu persis berapa komisi per penjualan dan berapa penjualan untuk mencapai targetmu.</p>
+      <span class="persona-tag">Affiliator</span>
     </div>
-    <div class="feature">
+    <div class="feature tool-card" data-open="tool-youtube" data-personas="youtuber" tabindex="0" role="button" aria-label="Buka tool">
       <div class="icon">▶️</div>
       <h3>Studio YouTube</h3>
       <p>Sepuluh ide judul, template deskripsi, tag, dan bab video dari satu topik.</p>
+      <span class="persona-tag">YouTuber</span>
     </div>
-    <div class="feature">
+    <div class="feature tool-card" data-open="tool-subtitle" data-personas="clipper youtuber" tabindex="0" role="button" aria-label="Buka tool">
       <div class="icon">💬</div>
       <h3>Subtitle clipper</h3>
       <p>Pecah naskah jadi subtitle bertiming dan unduh file .srt siap impor ke editor.</p>
+      <span class="persona-tag">Clipper · YouTuber</span>
     </div>
-    <div class="feature">
+    <div class="feature tool-card" data-open="tool-invoice" data-personas="freelancer clipper" tabindex="0" role="button" aria-label="Buka tool">
       <div class="icon">🧾</div>
       <h3>Invoice freelancer</h3>
       <p>Buat invoice rapi dalam hitungan detik, siap salin, unduh, atau cetak.</p>
+      <span class="persona-tag">Freelancer · Clipper</span>
     </div>
-    <div class="feature">
+    <div class="feature tool-card" data-open="tool-tarif" data-personas="freelancer clipper" tabindex="0" role="button" aria-label="Buka tool">
       <div class="icon">💼</div>
       <h3>Kalkulator tarif</h3>
       <p>Hitung tarif per jam, per hari, dan per proyek/clip dari target penghasilanmu.</p>
+      <span class="persona-tag">Freelancer · Clipper</span>
     </div>
   </div>
 
@@ -720,7 +763,7 @@
     <pre class="output" id="tf-output"></pre>
   </section>
 
-  <h2 class="section-title">Contoh hasil</h2>
+  <h2 class="section-title" id="contohSection">Contoh hasil</h2>
   <p class="section-sub">Ilustrasi dari produk fiktif, supaya kamu tahu bentuk hasilnya sebelum mencoba.</p>
   <div class="grid">
     <div class="feature">
@@ -766,7 +809,7 @@
     <a class="btn" href="https://fastwork.id/user/yocuan/ai-video-12224767" target="_blank" rel="noopener">Lihat jasa YoCuan di Fastwork</a>
   </div>
 
-  <h2 class="section-title">Sering ditanyakan</h2>
+  <h2 class="section-title" id="faqSection">Sering ditanyakan</h2>
   <p class="section-sub">&nbsp;</p>
   <details>
     <summary>Apakah YoCuan benar-benar gratis?</summary>
@@ -862,7 +905,9 @@
     }
     var buttons = document.querySelectorAll("#mainNav button");
     for (var j = 0; j < buttons.length; j++) {
-      buttons[j].className = (buttons[j].getAttribute("data-target") === id) ? "active" : "";
+      if (buttons[j].getAttribute("data-target")) {
+        buttons[j].className = (buttons[j].getAttribute("data-target") === id) ? "active" : "";
+      }
     }
   }
 
@@ -870,8 +915,17 @@
   for (var n = 0; n < navButtons.length; n++) {
     (function(btn){
       btn.addEventListener("click", function(){
-        showTool(btn.getAttribute("data-target"));
-        document.getElementById(btn.getAttribute("data-target")).scrollIntoView({behavior:"smooth", block:"start"});
+        var target = btn.getAttribute("data-target");
+        var scrollId = btn.getAttribute("data-scroll");
+        for (var k = 0; k < navButtons.length; k++) navButtons[k].className = "";
+        btn.className = "active";
+        if (target) {
+          showTool(target);
+          document.getElementById(target).scrollIntoView({behavior:"smooth", block:"start"});
+        } else if (scrollId) {
+          if (scrollId === "tool-hook") showTool("tool-hook");
+          document.getElementById(scrollId).scrollIntoView({behavior:"smooth", block:"start"});
+        }
       });
     })(navButtons[n]);
   }
@@ -1348,6 +1402,54 @@
     document.getElementById(id).addEventListener("input", saveInputs);
   });
   restoreInputs();
+
+  /* ---------- Filter persona, pencarian, kartu peluncur tool ---------- */
+  try {
+    var toolCards = document.querySelectorAll(".tool-card");
+    var activePersona = "semua";
+    function applyToolFilter(){
+      var q = (document.getElementById("toolSearch").value || "").toLowerCase().trim();
+      var shown = 0;
+      for (var i = 0; i < toolCards.length; i++) {
+        var personas = toolCards[i].getAttribute("data-personas") || "";
+        var text = (toolCards[i].textContent || "").toLowerCase();
+        var okPersona = activePersona === "semua" || personas.indexOf(activePersona) !== -1;
+        var okSearch = !q || text.indexOf(q) !== -1;
+        var show = okPersona && okSearch;
+        toolCards[i].className = "feature tool-card" + (show ? "" : " hide");
+        if (show) shown++;
+      }
+      document.getElementById("toolCount").textContent =
+        shown === 0 ? "Tidak ada tool yang cocok. Coba kata lain ya."
+                    : "Menampilkan " + shown + " tool";
+    }
+    var personaChips = document.querySelectorAll("#personaFilter .chip");
+    for (var pc = 0; pc < personaChips.length; pc++) {
+      (function(chip){
+        chip.addEventListener("click", function(){
+          for (var k = 0; k < personaChips.length; k++) personaChips[k].className = "chip";
+          chip.className = "chip active";
+          activePersona = chip.getAttribute("data-persona");
+          applyToolFilter();
+        });
+      })(personaChips[pc]);
+    }
+    document.getElementById("toolSearch").addEventListener("input", applyToolFilter);
+    for (var tc = 0; tc < toolCards.length; tc++) {
+      (function(card){
+        function openCard(){
+          var id = card.getAttribute("data-open");
+          showTool(id);
+          document.getElementById(id).scrollIntoView({behavior:"smooth", block:"start"});
+        }
+        card.addEventListener("click", openCard);
+        card.addEventListener("keydown", function(ev){
+          if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); openCard(); }
+        });
+      })(toolCards[tc]);
+    }
+    applyToolFilter();
+  } catch(e) {}
 
   /* ---------- Boot sequence: ketuk untuk lewati ---------- */
   try {
