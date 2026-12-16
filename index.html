@@ -354,13 +354,17 @@
       <button type="button" data-target="tool-prompt">Prompt Video AI</button>
       <button type="button" data-target="tool-clip">Rencana Clip</button>
       <button type="button" data-target="tool-komisi">Kalkulator Komisi</button>
+      <button type="button" data-target="tool-youtube">Studio YouTube</button>
+      <button type="button" data-target="tool-subtitle">Subtitle Clipper</button>
+      <button type="button" data-target="tool-invoice">Invoice Freelancer</button>
+      <button type="button" data-target="tool-tarif">Kalkulator Tarif</button>
     </nav>
   </div>
 </header>
 
 <div class="ticker" aria-hidden="true"><div class="ticker-track">
-  <span>YOCUAN.SYS /// 4 TOOL ONLINE /// MODE GRATIS /// TANPA DAFTAR /// HOOK · CAPTION · PROMPT VIDEO · CLIP · KOMISI ///&nbsp;</span>
-  <span>YOCUAN.SYS /// 4 TOOL ONLINE /// MODE GRATIS /// TANPA DAFTAR /// HOOK · CAPTION · PROMPT VIDEO · CLIP · KOMISI ///&nbsp;</span>
+  <span>YOCUAN.SYS /// 8 TOOL ONLINE /// MODE GRATIS /// TANPA DAFTAR /// HOOK · CAPTION · PROMPT VIDEO · CLIP · KOMISI ///&nbsp;</span>
+  <span>YOCUAN.SYS /// 8 TOOL ONLINE /// MODE GRATIS /// TANPA DAFTAR /// HOOK · CAPTION · PROMPT VIDEO · CLIP · KOMISI ///&nbsp;</span>
 </div></div>
 
 <main class="wrap">
@@ -390,7 +394,7 @@
     </div>
     <span class="pill">Gratis &middot; tanpa daftar &middot; langsung di browser</span>
     <h1>Dari foto produk jadi konten <span class="hl">siap posting</span></h1>
-    <p class="sub">YoCuan membantu kreator affiliate dan penjual online Indonesia membuat hook, caption, prompt video AI, dan rencana clip vertikal — tanpa kamera mahal, tanpa langganan besar di awal.</p>
+    <p class="sub">YoCuan adalah markas tool gratis untuk YouTuber, freelancer, clipper, dan affiliator Indonesia: hook, caption, prompt video AI, rencana clip, subtitle, invoice, sampai hitungan tarif dan komisi — tanpa langganan besar di awal.</p>
     <div class="cta">
       <button type="button" class="btn btn-primary" data-goto="tool-hook">Mulai buat hook</button>
       <a class="btn btn-ghost" href="https://fastwork.id/user/yocuan/ai-video-12224767" target="_blank" rel="noopener">Dibuatkan video sekalian</a>
@@ -399,7 +403,7 @@
     <p class="note">Tool di halaman ini berjalan 100% di perangkatmu. Isianmu tersimpan otomatis di perangkat ini saja, tidak dikirim ke mana pun.</p>
     <div class="hud" aria-label="Status YoCuan">
       <span>⚡ MODE: GRATIS</span>
-      <span>▣ 4 TOOL ONLINE</span>
+      <span>▣ 8 TOOL ONLINE</span>
       <span id="hudTime">🌸 Selamat datang</span>
       <button type="button" id="soundBtn" aria-pressed="false">🔇 SUARA: OFF</button>
     </div>
@@ -426,6 +430,26 @@
       <div class="icon">🧮</div>
       <h3>Hitungan komisi</h3>
       <p>Tahu persis berapa komisi per penjualan dan berapa penjualan untuk mencapai targetmu.</p>
+    </div>
+    <div class="feature">
+      <div class="icon">▶️</div>
+      <h3>Studio YouTube</h3>
+      <p>Sepuluh ide judul, template deskripsi, tag, dan bab video dari satu topik.</p>
+    </div>
+    <div class="feature">
+      <div class="icon">💬</div>
+      <h3>Subtitle clipper</h3>
+      <p>Pecah naskah jadi subtitle bertiming dan unduh file .srt siap impor ke editor.</p>
+    </div>
+    <div class="feature">
+      <div class="icon">🧾</div>
+      <h3>Invoice freelancer</h3>
+      <p>Buat invoice rapi dalam hitungan detik, siap salin, unduh, atau cetak.</p>
+    </div>
+    <div class="feature">
+      <div class="icon">💼</div>
+      <h3>Kalkulator tarif</h3>
+      <p>Hitung tarif per jam, per hari, dan per proyek/clip dari target penghasilanmu.</p>
     </div>
   </div>
 
@@ -559,6 +583,141 @@
       <button type="button" class="btn btn-ghost" id="km-download">Unduh .txt</button>
     </div>
     <pre class="output" id="km-output"></pre>
+  </section>
+
+  <!-- TOOL 5: STUDIO YOUTUBE -->
+  <section class="tool" id="tool-youtube">
+    <h2>▶️ Studio YouTube</h2>
+    <p class="desc">Untuk YouTuber: dari satu topik jadi 10 ide judul, template deskripsi, tag, dan kerangka bab video.</p>
+    <div class="fields">
+      <div>
+        <label for="yt-topik">Topik video</label>
+        <input id="yt-topik" type="text" placeholder="cth: cara mulai affiliate TikTok dari nol" autocomplete="off">
+      </div>
+      <div>
+        <label for="yt-kunci">Kata kunci utama</label>
+        <input id="yt-kunci" type="text" placeholder="cth: affiliate tiktok pemula" autocomplete="off">
+      </div>
+      <div>
+        <label for="yt-channel">Nama channel (boleh kosong)</label>
+        <input id="yt-channel" type="text" placeholder="cth: YoCuan" autocomplete="off">
+      </div>
+    </div>
+    <label style="margin-top:16px">Gaya judul</label>
+    <div class="chips" id="yt-gaya">
+      <button type="button" class="chip active" data-value="tutorial">Tutorial</button>
+      <button type="button" class="chip" data-value="penasaran">Penasaran</button>
+      <button type="button" class="chip" data-value="list">Daftar / angka</button>
+    </div>
+    <div class="actions">
+      <button type="button" class="btn btn-primary" id="yt-generate">Buatkan paket YouTube</button>
+      <button type="button" class="btn btn-ghost" id="yt-preset">Coba contoh</button>
+      <button type="button" class="btn btn-ghost" id="yt-copy">Salin hasil</button>
+      <button type="button" class="btn btn-ghost" id="yt-download">Unduh .txt</button>
+    </div>
+    <pre class="output" id="yt-output"></pre>
+  </section>
+
+  <!-- TOOL 6: SUBTITLE CLIPPER -->
+  <section class="tool" id="tool-subtitle">
+    <h2>💬 Pemecah Subtitle Clipper</h2>
+    <p class="desc">Untuk clipper: tempel naskah/transkrip, dapatkan subtitle per baris dengan timing, lalu unduh file .srt untuk diimpor ke CapCut, Premiere, atau editor lain.</p>
+    <div class="fields">
+      <div style="grid-column:1/-1">
+        <label for="sb-naskah">Naskah / transkrip clip</label>
+        <textarea id="sb-naskah" rows="5" placeholder="Tempel naskah yang diucapkan di clip-mu di sini..."></textarea>
+      </div>
+      <div>
+        <label for="sb-durasi">Durasi clip (detik)</label>
+        <input id="sb-durasi" type="number" min="3" max="3600" step="1" placeholder="cth: 45">
+      </div>
+    </div>
+    <label style="margin-top:16px">Kata per baris subtitle</label>
+    <div class="chips" id="sb-kata">
+      <button type="button" class="chip" data-value="4">4 kata</button>
+      <button type="button" class="chip active" data-value="6">6 kata</button>
+      <button type="button" class="chip" data-value="8">8 kata</button>
+    </div>
+    <div class="actions">
+      <button type="button" class="btn btn-primary" id="sb-generate">Buatkan subtitle</button>
+      <button type="button" class="btn btn-ghost" id="sb-preset">Coba contoh</button>
+      <button type="button" class="btn btn-ghost" id="sb-copy">Salin hasil</button>
+      <button type="button" class="btn btn-ghost" id="sb-download">Unduh .srt</button>
+    </div>
+    <pre class="output" id="sb-output"></pre>
+  </section>
+
+  <!-- TOOL 7: INVOICE FREELANCER -->
+  <section class="tool" id="tool-invoice">
+    <h2>🧾 Invoice Freelancer</h2>
+    <p class="desc">Untuk freelancer &amp; clipper: buat invoice rapi untuk klien, siap salin, unduh, atau cetak. Nomor invoice dibuat otomatis dari tanggal.</p>
+    <div class="fields">
+      <div>
+        <label for="inv-nama">Nama kamu / studio</label>
+        <input id="inv-nama" type="text" placeholder="cth: YoCuan Studio" autocomplete="off">
+      </div>
+      <div>
+        <label for="inv-klien">Nama klien</label>
+        <input id="inv-klien" type="text" placeholder="cth: Toko Berkah Jaya" autocomplete="off">
+      </div>
+      <div>
+        <label for="inv-jasa">Jasa / pekerjaan</label>
+        <input id="inv-jasa" type="text" placeholder="cth: Video affiliate dari foto produk" autocomplete="off">
+      </div>
+      <div>
+        <label for="inv-qty">Jumlah</label>
+        <input id="inv-qty" type="number" min="1" step="1" value="1">
+      </div>
+      <div>
+        <label for="inv-harga">Harga per item (Rp)</label>
+        <input id="inv-harga" type="number" min="0" step="1000" placeholder="cth: 100000">
+      </div>
+      <div>
+        <label for="inv-bayar">Info pembayaran (boleh kosong)</label>
+        <input id="inv-bayar" type="text" placeholder="cth: BCA 1234567890 a.n. Nama Kamu / QRIS" autocomplete="off">
+      </div>
+    </div>
+    <div class="actions">
+      <button type="button" class="btn btn-primary" id="inv-generate">Buatkan invoice</button>
+      <button type="button" class="btn btn-ghost" id="inv-preset">Coba contoh</button>
+      <button type="button" class="btn btn-ghost" id="inv-copy">Salin hasil</button>
+      <button type="button" class="btn btn-ghost" id="inv-download">Unduh .txt</button>
+    </div>
+    <pre class="output" id="inv-output"></pre>
+  </section>
+
+  <!-- TOOL 8: KALKULATOR TARIF -->
+  <section class="tool" id="tool-tarif">
+    <h2>💼 Kalkulator Tarif Freelancer &amp; Clipper</h2>
+    <p class="desc">Hitung tarif minimum per jam, per hari, dan per proyek/clip supaya target penghasilanmu tercapai tanpa kerja rodi.</p>
+    <div class="fields">
+      <div>
+        <label for="tf-target">Target penghasilan / bulan (Rp)</label>
+        <input id="tf-target" type="number" min="0" step="100000" placeholder="cth: 5000000">
+      </div>
+      <div>
+        <label for="tf-hari">Hari kerja / bulan</label>
+        <input id="tf-hari" type="number" min="1" max="31" step="1" value="22">
+      </div>
+      <div>
+        <label for="tf-jam">Jam kerja produktif / hari</label>
+        <input id="tf-jam" type="number" min="1" max="16" step="0.5" value="6">
+      </div>
+      <div>
+        <label for="tf-biaya">Biaya &amp; cadangan (%)</label>
+        <input id="tf-biaya" type="number" min="0" max="90" step="1" value="20">
+      </div>
+      <div>
+        <label for="tf-proyek">Jam per proyek / clip</label>
+        <input id="tf-proyek" type="number" min="0.25" step="0.25" value="2">
+      </div>
+    </div>
+    <div class="actions">
+      <button type="button" class="btn btn-primary" id="tf-generate">Hitung tarifku</button>
+      <button type="button" class="btn btn-ghost" id="tf-copy">Salin hasil</button>
+      <button type="button" class="btn btn-ghost" id="tf-download">Unduh .txt</button>
+    </div>
+    <pre class="output" id="tf-output"></pre>
   </section>
 
   <h2 class="section-title">Contoh hasil</h2>
@@ -749,7 +908,7 @@
       })(chips[i]);
     }
   }
-  ["hk-gaya","pr-gaya","pr-kamera","cl-panjang"].forEach(initChips);
+  ["hk-gaya","pr-gaya","pr-kamera","cl-panjang","yt-gaya","sb-kata"].forEach(initChips);
 
   /* ---------- Tool 1: Hook & Caption ---------- */
   function generateHook(){
@@ -907,6 +1066,196 @@
     copyText(document.getElementById("km-output").textContent);
   });
 
+  /* ---------- Tool 5: Studio YouTube ---------- */
+  function capFirst(t){ return t ? t.charAt(0).toUpperCase() + t.slice(1) : t; }
+  function generateYoutube(){
+    var topik = val("yt-topik"), kunci = val("yt-kunci"), channel = val("yt-channel");
+    var gaya = chipValue("yt-gaya");
+    if (!topik) { toast("Isi topik videonya dulu ya."); document.getElementById("yt-topik").focus(); return; }
+    if (!kunci) kunci = topik;
+    var T = capFirst(topik), K = capFirst(kunci);
+    var judul = [];
+    if (gaya === "penasaran") {
+      judul = [
+        "Kenapa Baru Sekarang Aku Tahu Soal " + T + "?",
+        "Yang Jarang Dibahas Tentang " + T,
+        "Jangan Mulai " + T + " Sebelum Nonton Ini",
+        "Kesalahan Terbesar Pemula Saat " + T,
+        "Aku Coba " + T + " Selama 7 Hari, Ini Hasilnya",
+        "Rahasia " + K + " yang Bikin Penonton Betah",
+        "Stop! Ini Cara Benar " + T,
+        "Apa yang Terjadi Kalau Kamu Serius " + T + "?",
+        "Fakta Mengejutkan Soal " + K,
+        T + ": Ekspektasi vs Realita"
+      ];
+    } else if (gaya === "list") {
+      judul = [
+        "7 Cara " + T + " untuk Pemula",
+        "5 Kesalahan " + K + " yang Harus Dihindari",
+        "10 Tips " + T + " yang Benar-Benar Berhasil",
+        "3 Langkah Awal " + T + " (Tanpa Modal Besar)",
+        "9 Hal yang Wajib Disiapkan Sebelum " + T,
+        "5 Tools Gratis untuk " + K,
+        "7 Hari " + T + ": Jadwal Lengkapnya",
+        "4 Level " + K + ", Kamu di Level Berapa?",
+        "6 Pertanyaan Paling Sering Soal " + T,
+        "1 Video Ini Merangkum Semua Soal " + K
+      ];
+    } else {
+      judul = [
+        "Cara " + T + " untuk Pemula (Panduan Lengkap)",
+        T + " dari Nol: Langkah demi Langkah",
+        "Tutorial " + K + " Paling Gampang Diikuti",
+        "Belajar " + T + " dalam 10 Menit",
+        "Panduan " + K + " untuk yang Baru Mulai",
+        "Cara " + T + " Tanpa Ribet, Tanpa Modal Besar",
+        T + ": Mulai dari Mana? Ini Urutannya",
+        "Tutorial Lengkap " + K + " Bahasa Indonesia",
+        "Cara " + T + " yang Benar Sejak Hari Pertama",
+        "Kelas Gratis: " + K + " untuk Pemula"
+      ];
+    }
+    var tags = [kunci, topik, kunci + " pemula", "cara " + kunci, kunci + " indonesia",
+                "tutorial " + kunci, kunci + " 2026", "belajar " + kunci].join(", ");
+    var text = "10 IDE JUDUL (pilih satu, sesuaikan dengan isi videomu):\n";
+    for (var i = 0; i < judul.length; i++) text += (i + 1) + ". " + judul[i] + "\n";
+    text += "\nTEMPLATE DESKRIPSI:\n" +
+      "Di video ini kita bahas " + topik + " langkah demi langkah, khusus untuk pemula.\n\n" +
+      "Yang akan kamu pelajari:\n- Persiapan sebelum mulai\n- Langkah inti " + kunci + "\n- Kesalahan umum dan cara menghindarinya\n- Tips lanjutan supaya hasilnya maksimal\n\n" +
+      "Punya pertanyaan soal " + kunci + "? Tulis di komentar, aku baca satu-satu.\n" +
+      (channel ? "\nTerima kasih sudah mampir ke " + channel + ". Subscribe untuk video berikutnya!\n" : "") +
+      "\n#" + kunci.replace(/\s+/g, "") + " #" + topik.split(" ")[0].toLowerCase() + " #tutorialpemula\n";
+    text += "\nTAG (tempel di kolom tag YouTube):\n" + tags + "\n";
+    text += "\nKERANGKA BAB (sesuaikan menitnya):\n00:00 Pembuka & janji video\n00:45 Kenapa " + kunci + " penting\n02:00 Persiapan\n04:00 Langkah inti\n08:00 Kesalahan umum\n10:00 Ringkasan & ajakan komentar\n";
+    text += "\nCatatan: judul dan deskripsi harus jujur sesuai isi video. Clickbait yang menipu menurunkan kepercayaan penonton dan channel.";
+    showOutput("yt-output", text);
+    toast("Paket YouTube jadi. Pilih judul favoritmu!");
+  }
+  document.getElementById("yt-generate").addEventListener("click", generateYoutube);
+  document.getElementById("yt-copy").addEventListener("click", function(){
+    copyText(document.getElementById("yt-output").textContent);
+  });
+  document.getElementById("yt-preset").addEventListener("click", function(){
+    document.getElementById("yt-topik").value = "cara mulai affiliate TikTok dari nol";
+    document.getElementById("yt-kunci").value = "affiliate tiktok pemula";
+    document.getElementById("yt-channel").value = "YoCuan";
+    saveInputs(); generateYoutube();
+  });
+
+  /* ---------- Tool 6: Pemecah Subtitle Clipper ---------- */
+  function srtTime(sec){
+    var ms = Math.round((sec % 1) * 1000);
+    var s = Math.floor(sec) % 60, m = Math.floor(sec / 60) % 60, h = Math.floor(sec / 3600);
+    function pad(n, l){ n = String(n); while (n.length < l) n = "0" + n; return n; }
+    return pad(h,2) + ":" + pad(m,2) + ":" + pad(s,2) + "," + pad(ms,3);
+  }
+  function generateSubtitle(){
+    var naskah = val("sb-naskah");
+    var durasi = parseFloat(document.getElementById("sb-durasi").value);
+    var perBaris = parseInt(chipValue("sb-kata"), 10) || 6;
+    if (!naskah) { toast("Tempel naskah clip-nya dulu ya."); document.getElementById("sb-naskah").focus(); return; }
+    if (!durasi || durasi < 3) { toast("Isi durasi clip dalam detik ya."); document.getElementById("sb-durasi").focus(); return; }
+    var words = naskah.replace(/\s+/g, " ").split(" ").filter(function(w){ return w.length > 0; });
+    var lines = [];
+    for (var i = 0; i < words.length; i += perBaris) lines.push(words.slice(i, i + perBaris).join(" "));
+    var perLine = durasi / lines.length;
+    var text = "";
+    for (var j = 0; j < lines.length; j++) {
+      text += (j + 1) + "\n" + srtTime(j * perLine) + " --> " + srtTime((j + 1) * perLine) + "\n" + lines[j] + "\n\n";
+    }
+    showOutput("sb-output", text.trim());
+    toast("Subtitle jadi: " + lines.length + " baris. Unduh .srt-nya!");
+  }
+  document.getElementById("sb-generate").addEventListener("click", generateSubtitle);
+  document.getElementById("sb-copy").addEventListener("click", function(){
+    copyText(document.getElementById("sb-output").textContent);
+  });
+  document.getElementById("sb-preset").addEventListener("click", function(){
+    document.getElementById("sb-naskah").value = "Capek sama es yang cepat cair di perjalanan? Tumbler stainless ini menjaga minumanmu tetap dingin sampai dua belas jam. Tutupnya rapat, tidak bocor di tas, dan muat sembilan ratus mili. Cek tautan produknya sebelum kehabisan ya.";
+    document.getElementById("sb-durasi").value = "30";
+    saveInputs(); generateSubtitle();
+  });
+
+  /* ---------- Tool 7: Invoice Freelancer ---------- */
+  function generateInvoice(){
+    var nama = val("inv-nama"), klien = val("inv-klien"), jasa = val("inv-jasa");
+    var qty = parseFloat(document.getElementById("inv-qty").value);
+    var harga = parseFloat(document.getElementById("inv-harga").value);
+    var bayar = val("inv-bayar");
+    if (!nama)  { toast("Isi nama kamu / studiomu dulu ya."); document.getElementById("inv-nama").focus(); return; }
+    if (!klien) { toast("Isi nama kliennya dulu ya."); document.getElementById("inv-klien").focus(); return; }
+    if (!jasa)  { toast("Isi jasa / pekerjaannya dulu ya."); document.getElementById("inv-jasa").focus(); return; }
+    if (!qty || qty < 1) qty = 1;
+    if (!harga || harga <= 0) { toast("Isi harga per itemnya dulu ya."); document.getElementById("inv-harga").focus(); return; }
+    var now = new Date();
+    function pad2(n){ return (n < 10 ? "0" : "") + n; }
+    var nomor = "INV/" + now.getFullYear() + pad2(now.getMonth() + 1) + pad2(now.getDate()) + "/" + pad2(now.getHours()) + pad2(now.getMinutes());
+    var tanggal = now.toLocaleDateString("id-ID", {day:"numeric", month:"long", year:"numeric"});
+    var total = qty * harga;
+    var text = "INVOICE\n" + nomor + "\nTanggal: " + tanggal + "\n" +
+      "----------------------------------------\n" +
+      "Dari: " + nama + "\nUntuk: " + klien + "\n" +
+      "----------------------------------------\n" +
+      jasa + "\n" + qty + " x " + rupiah(harga) + " = " + rupiah(total) + "\n" +
+      "----------------------------------------\n" +
+      "TOTAL: " + rupiah(total) + "\n";
+    if (bayar) text += "\nPembayaran:\n" + bayar + "\n";
+    text += "\nTerima kasih atas kepercayaannya. Mohon konfirmasi setelah pembayaran dilakukan.";
+    showOutput("inv-output", text);
+    toast("Invoice jadi. Tinggal kirim ke klien!");
+  }
+  document.getElementById("inv-generate").addEventListener("click", generateInvoice);
+  document.getElementById("inv-copy").addEventListener("click", function(){
+    copyText(document.getElementById("inv-output").textContent);
+  });
+  document.getElementById("inv-preset").addEventListener("click", function(){
+    document.getElementById("inv-nama").value = "YoCuan Studio";
+    document.getElementById("inv-klien").value = "Toko Berkah Jaya";
+    document.getElementById("inv-jasa").value = "Video affiliate dari foto produk (vertikal, siap posting)";
+    document.getElementById("inv-qty").value = "3";
+    document.getElementById("inv-harga").value = "100000";
+    document.getElementById("inv-bayar").value = "QRIS / transfer bank (detail menyusul)";
+    saveInputs(); generateInvoice();
+  });
+
+  /* ---------- Tool 8: Kalkulator Tarif ---------- */
+  function generateTarif(){
+    var target = parseFloat(document.getElementById("tf-target").value);
+    var hari = parseFloat(document.getElementById("tf-hari").value);
+    var jam = parseFloat(document.getElementById("tf-jam").value);
+    var biaya = parseFloat(document.getElementById("tf-biaya").value);
+    var proyek = parseFloat(document.getElementById("tf-proyek").value);
+    if (!target || target <= 0) { toast("Isi target penghasilan bulanannya dulu ya."); document.getElementById("tf-target").focus(); return; }
+    if (!hari || hari < 1) hari = 22;
+    if (!jam || jam < 1) jam = 6;
+    if (isNaN(biaya) || biaya < 0) biaya = 20;
+    if (biaya > 90) biaya = 90;
+    if (!proyek || proyek <= 0) proyek = 2;
+    var kebutuhan = target / (1 - biaya / 100);
+    var jamBulan = hari * jam;
+    var perJam = kebutuhan / jamBulan;
+    var perHari = perJam * jam;
+    var perProyek = perJam * proyek;
+    var proyekBulan = Math.ceil(jamBulan / proyek);
+    var text = "HASIL HITUNGAN TARIF\n" +
+      "Target bersih / bulan: " + rupiah(target) + "\n" +
+      "Cadangan biaya & pajak: " + biaya + "%\n" +
+      "Pendapatan kotor yang dibutuhkan: " + rupiah(kebutuhan) + "\n" +
+      "Jam produktif / bulan: " + jamBulan + " jam (" + hari + " hari x " + jam + " jam)\n\n" +
+      "TARIF MINIMUM KAMU:\n" +
+      "- Per jam: " + rupiah(perJam) + "\n" +
+      "- Per hari: " + rupiah(perHari) + "\n" +
+      "- Per proyek/clip (" + proyek + " jam): " + rupiah(perProyek) + "\n\n" +
+      "Artinya kamu perlu kira-kira " + proyekBulan + " proyek/clip per bulan pada tarif itu.\n\n" +
+      "Ini tarif lantai, bukan tarif final. Naikkan untuk revisi berlebih, deadline kilat, dan hak pakai iklan. Jangan turun di bawah angka ini kecuali untuk portofolio yang jelas manfaatnya.";
+    showOutput("tf-output", text);
+    toast("Tarif minimumu ketemu. Jangan banting harga!");
+  }
+  document.getElementById("tf-generate").addEventListener("click", generateTarif);
+  document.getElementById("tf-copy").addEventListener("click", function(){
+    copyText(document.getElementById("tf-output").textContent);
+  });
+
   /* ---------- Unduh hasil sebagai .txt ---------- */
   function downloadText(filename, text){
     if (!text) { toast("Buat hasilnya dulu, baru diunduh ya."); return; }
@@ -928,7 +1277,11 @@
   [["hk-download","hk-output","yocuan-hook-caption.txt"],
    ["pr-download","pr-output","yocuan-prompt-video.txt"],
    ["cl-download","cl-output","yocuan-rencana-clip.txt"],
-   ["km-download","km-output","yocuan-hitungan-komisi.txt"]].forEach(function(pair){
+   ["km-download","km-output","yocuan-hitungan-komisi.txt"],
+   ["yt-download","yt-output","yocuan-paket-youtube.txt"],
+   ["sb-download","sb-output","yocuan-subtitle.srt"],
+   ["inv-download","inv-output","yocuan-invoice.txt"],
+   ["tf-download","tf-output","yocuan-hitungan-tarif.txt"]].forEach(function(pair){
     document.getElementById(pair[0]).addEventListener("click", function(){
       downloadText(pair[2], document.getElementById(pair[1]).textContent);
     });
@@ -968,7 +1321,10 @@
   /* ---------- Simpan isian otomatis di perangkat ---------- */
   var inputIds = ["hk-produk","hk-masalah","hk-manfaat","hk-harga",
                   "pr-produk","pr-aksi","pr-latar",
-                  "cl-durasi","cl-topik","km-harga","km-persen","km-target"];
+                  "cl-durasi","cl-topik","km-harga","km-persen","km-target",
+                  "yt-topik","yt-kunci","yt-channel","sb-naskah","sb-durasi",
+                  "inv-nama","inv-klien","inv-jasa","inv-qty","inv-harga","inv-bayar",
+                  "tf-target","tf-hari","tf-jam","tf-biaya","tf-proyek"];
   function saveInputs(){
     try {
       var data = {};
@@ -1063,7 +1419,7 @@
       if (soundOn) { beep(660); setTimeout(function(){ beep(990); }, 110); }
       toast(soundOn ? "Suara neon aktif 🔊" : "Suara dimatikan.");
     });
-    ["hk-generate","pr-generate","cl-generate","km-generate"].forEach(function(id){
+    ["hk-generate","pr-generate","cl-generate","km-generate","yt-generate","sb-generate","inv-generate","tf-generate"].forEach(function(id){
       document.getElementById(id).addEventListener("click", function(){ beep(1175); });
     });
   } catch(e) {}
