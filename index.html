@@ -163,6 +163,73 @@
   .chip:active{transform:translateY(2px);box-shadow:none}
   .step .num{box-shadow:0 3px 0 rgba(0,0,0,.18)}
   .jasa{border:3px solid #0f5c36}
+
+  /* ===== Tema CYBERPUNK ===== */
+  :root, html[data-time]{
+    --bg:#070812; --card:rgba(16,18,38,.92); --ink:#eaf6ff; --muted:#9fb4d8;
+    --green:#00e5a0; --green-dark:#00c9ff; --orange:#ff2e88; --gold:#ffe600;
+    --line:#26356e; --input:#0b0e24; --header:rgba(7,8,18,.92);
+    --shadow:0 0 0 1px rgba(0,229,255,.15),0 18px 44px rgba(0,0,0,.55),0 0 34px rgba(255,46,136,.12);
+  }
+  body{
+    background:
+      linear-gradient(rgba(0,229,255,.055) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(0,229,255,.055) 1px,transparent 1px),
+      radial-gradient(900px 480px at 15% -5%,rgba(255,46,136,.28),transparent 60%),
+      radial-gradient(900px 520px at 90% 0%,rgba(0,229,255,.24),transparent 60%),
+      linear-gradient(180deg,#070812 0%,#0b0e24 55%,#12081f 100%);
+    background-size:44px 44px,44px 44px,auto,auto,auto;
+    background-attachment:fixed;
+  }
+  .sky::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 4px)}
+  .cloud{display:none}
+  .petal{width:3px;height:22px;border-radius:2px;background:#00e5ff;opacity:.75;box-shadow:0 0 10px #00e5ff;animation-name:neonfall}
+  .petal:nth-child(odd){background:#ff2e88;box-shadow:0 0 10px #ff2e88}
+  @keyframes neonfall{
+    0%{transform:translateY(0) translateX(0);opacity:0}
+    12%{opacity:.85}
+    100%{transform:translateY(112vh) translateX(-46px);opacity:0}
+  }
+  header{border-bottom:2px solid #00e5ff;box-shadow:0 0 22px rgba(0,229,255,.35)}
+  .logo{letter-spacing:.06em;text-transform:uppercase}
+  .coin{background:radial-gradient(circle at 35% 30%,#fff7ae,#ffe600 58%,#c9a400);border-color:#00e5ff;color:#221a00;box-shadow:0 0 16px rgba(255,230,0,.55)}
+  nav button{background:rgba(11,14,36,.9);color:#cfefff;border:1px solid #26356e;box-shadow:0 0 0 rgba(0,0,0,0);text-transform:uppercase;letter-spacing:.05em;font-size:12.5px}
+  nav button:hover{border-color:#00e5ff;color:#fff;box-shadow:0 0 14px rgba(0,229,255,.45)}
+  nav button.active{background:linear-gradient(90deg,#ff2e88,#7b2eff);border-color:#ff2e88;color:#fff;box-shadow:0 0 18px rgba(255,46,136,.65)}
+  .hero-card{background:linear-gradient(160deg,rgba(22,16,48,.96),rgba(8,12,34,.96));border:2px solid #00e5ff;border-radius:18px;box-shadow:0 0 0 1px rgba(255,46,136,.35),0 0 38px rgba(0,229,255,.28),0 24px 50px rgba(0,0,0,.6)}
+  .hero-card::before{content:"// YOCUAN.SYS";color:#00e5ff;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;letter-spacing:.18em}
+  .hero-card::after{content:"▚▞";color:#ff2e88}
+  .mascot svg{filter:drop-shadow(0 0 18px rgba(255,230,0,.55)) drop-shadow(0 0 34px rgba(255,46,136,.35))}
+  .bubble{background:#0b0e24;border:1px solid #ff2e88;color:#ffe9f4;box-shadow:0 0 18px rgba(255,46,136,.35);border-radius:12px}
+  .bubble::before{border-bottom-color:#ff2e88}
+  .pill{background:rgba(0,229,160,.12);color:#5cffc0;border:1px solid #00e5a0;box-shadow:0 0 14px rgba(0,229,160,.35);text-transform:uppercase;letter-spacing:.08em;font-size:12px}
+  h1{letter-spacing:.01em;text-shadow:3px 3px 0 rgba(255,46,136,.55),-2px -2px 0 rgba(0,229,255,.45)}
+  h1 .hl{color:#00e5ff;text-shadow:0 0 18px rgba(0,229,255,.8),3px 3px 0 rgba(255,46,136,.6)}
+  .hud span{background:#0b0e24;border:1px solid #26356e;color:#cfefff;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;box-shadow:inset 0 0 12px rgba(0,229,255,.12)}
+  .feature,section.tool,.step,details{background:rgba(13,16,38,.94);border:1.5px solid #26356e;border-radius:16px;box-shadow:0 14px 34px rgba(0,0,0,.5)}
+  .feature:hover{border-color:#00e5ff;box-shadow:0 0 22px rgba(0,229,255,.30)}
+  .icon{background:rgba(255,46,136,.14);border:1px solid rgba(255,46,136,.5);border-radius:12px}
+  section.tool h2{background:linear-gradient(90deg,rgba(255,46,136,.25),rgba(0,229,255,.22));border:1px solid #00e5ff;color:#fff;border-radius:10px;text-transform:uppercase;letter-spacing:.05em;font-size:21px;box-shadow:0 0 18px rgba(0,229,255,.30)}
+  h2.section-title{text-transform:uppercase;letter-spacing:.06em;text-shadow:2px 2px 0 rgba(255,46,136,.5)}
+  input,select,textarea{background:#070a1e;border:1.5px solid #26356e;color:#eaf6ff;border-radius:10px}
+  input:focus,select:focus,textarea:focus{border-color:#00e5ff;box-shadow:0 0 0 3px rgba(0,229,255,.22),0 0 16px rgba(0,229,255,.35)}
+  label{color:#cfefff;text-transform:uppercase;letter-spacing:.05em;font-size:12.5px}
+  .chip{background:#0b0e24;border:1.5px solid #26356e;color:#cfefff;box-shadow:none;border-radius:10px}
+  .chip:hover{border-color:#00e5ff}
+  .chip.active{background:linear-gradient(90deg,#ff2e88,#7b2eff);border-color:#ff2e88;color:#fff;box-shadow:0 0 16px rgba(255,46,136,.6)}
+  .btn{border-radius:12px;text-transform:uppercase;letter-spacing:.06em;font-size:14.5px;box-shadow:0 0 18px rgba(0,0,0,.35)}
+  .btn-primary{background:linear-gradient(90deg,#00c9ff,#00e5a0);color:#04121a;box-shadow:0 0 22px rgba(0,229,255,.55)}
+  .btn-ghost{background:rgba(11,14,36,.9);color:#cfefff;border:1.5px solid #26356e}
+  .btn-ghost:hover{border-color:#ff2e88;color:#fff;box-shadow:0 0 16px rgba(255,46,136,.45)}
+  .output{background:#04060f;color:#8ff5ff;border:1px solid rgba(0,229,255,.45);box-shadow:inset 0 0 24px rgba(0,229,255,.10)}
+  .step .num{background:linear-gradient(135deg,#ff2e88,#7b2eff);box-shadow:0 0 16px rgba(255,46,136,.6);border-radius:10px}
+  .jasa{background:linear-gradient(135deg,#2a0a3d,#0a1e3d);border:2px solid #ff2e88;box-shadow:0 0 34px rgba(255,46,136,.35)}
+  .jasa p{color:#d8e6ff}
+  .jasa .btn{background:linear-gradient(90deg,#ffe600,#ffb300);color:#221a00}
+  .price{color:#ffe600;text-shadow:0 0 14px rgba(255,230,0,.7)}
+  footer{border-top:1.5px solid #26356e}
+  #toast{background:#0b0e24;color:#8ff5ff;border:1px solid #00e5ff;box-shadow:0 0 20px rgba(0,229,255,.5)}
+  button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline-color:#ffe600}
 </style>
 </head>
 <body>
@@ -206,16 +273,16 @@
         <circle cx="80" cy="88" r="47" fill="none" stroke="#ffe29a" stroke-width="4"/>
         <path d="M80 34 C80 24 84 18 92 14 C92 24 88 31 80 34 Z" fill="#1f9d63"/>
         <path d="M80 34 C80 25 76 19 68 16 C68 26 72 32 80 34 Z" fill="#35c47e"/>
-        <circle cx="60" cy="84" r="6" fill="#4a3200"/>
-        <circle cx="100" cy="84" r="6" fill="#4a3200"/>
-        <circle cx="62" cy="82" r="2" fill="#fff"/>
-        <circle cx="102" cy="82" r="2" fill="#fff"/>
+        <rect x="38" y="70" width="84" height="26" rx="13" fill="#0b0e24" stroke="#00e5ff" stroke-width="3"/>
+        <path d="M46 83 L114 83" stroke="#00e5ff" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="60" cy="83" r="4" fill="#ff2e88"/>
+        <circle cx="100" cy="83" r="4" fill="#ff2e88"/>
         <ellipse cx="46" cy="100" rx="9" ry="6" fill="#ff9ec4" opacity=".8"/>
         <ellipse cx="114" cy="100" rx="9" ry="6" fill="#ff9ec4" opacity=".8"/>
         <path d="M72 100 Q80 108 88 100" fill="none" stroke="#4a3200" stroke-width="4" stroke-linecap="round"/>
         <text x="80" y="132" font-size="19" font-weight="900" text-anchor="middle" fill="#7a5200" font-family="Arial">Rp</text>
       </svg>
-      <div class="bubble">Halo! Aku <strong>Cuan</strong> 🪙 Yuk buat konten pertamamu hari ini.</div>
+      <div class="bubble">Yo! Aku <strong>Cuan</strong> 🪙 Sistem online. Yuk buat konten pertamamu hari ini.</div>
     </div>
     <span class="pill">Gratis &middot; tanpa daftar &middot; langsung di browser</span>
     <h1>Dari foto produk jadi konten <span class="hl">siap posting</span></h1>
@@ -227,8 +294,8 @@
     </div>
     <p class="note">Tool di halaman ini berjalan 100% di perangkatmu. Isianmu tersimpan otomatis di perangkat ini saja, tidak dikirim ke mana pun.</p>
     <div class="hud" aria-label="Status YoCuan">
-      <span>⭐ Mode Gratis</span>
-      <span>🧰 4 Tool Aktif</span>
+      <span>⚡ MODE: GRATIS</span>
+      <span>▣ 4 TOOL ONLINE</span>
       <span id="hudTime">🌸 Selamat datang</span>
     </div>
    </div>
