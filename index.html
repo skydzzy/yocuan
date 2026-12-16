@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YoCuan — Tool Konten untuk Kreator Affiliate &amp; Penjual Online</title>
+<meta name="description" content="YoCuan membantu kreator affiliate dan penjual online Indonesia membuat hook, caption, prompt video AI, rencana clip vertikal, dan hitungan komisi. Gratis, berjalan langsung di browser.">
+<style>
+  :root{
+    --bg:#fff8ec; --card:#ffffff; --ink:#2b2118; --muted:#7a6a58;
+    --green:#1f9d63; --green-dark:#157347; --orange:#ff8a3d; --gold:#ffc53d;
+    --line:#f0e2cc; --radius:18px;
+    --shadow:0 10px 30px rgba(120,80,20,.10);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+  a{color:var(--green-dark)}
+  header{position:sticky;top:0;z-index:20;background:rgba(255,248,236,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+  .bar{display:flex;align-items:center;gap:14px;padding:12px 0;flex-wrap:wrap}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:22px;text-decoration:none;color:var(--ink)}
+  .coin{width:40px;height:40px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe29a,var(--gold) 60%,#e8a812);border:3px solid #d9930d;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:900;color:#7a5200;flex:none}
+  nav{display:flex;gap:8px;flex-wrap:wrap;margin-left:auto}
+  nav button{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 14px;border-radius:999px;font-size:14px;font-weight:600;cursor:pointer}
+  nav button:hover{border-color:var(--orange)}
+  nav button.active{background:var(--green);border-color:var(--green);color:#fff}
+  .hero{padding:44px 0 10px;text-align:center}
+  .pill{display:inline-block;background:#e7f7ee;color:var(--green-dark);border:1px solid #bfe8d2;padding:5px 14px;border-radius:999px;font-size:13px;font-weight:700}
+  h1{font-size:clamp(30px,6vw,52px);line-height:1.12;margin:16px 0 10px}
+  h1 .hl{color:var(--green)}
+  .sub{color:var(--muted);font-size:clamp(16px,2.6vw,19px);max-width:680px;margin:0 auto}
+  .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:26px 0 8px}
+  .btn{display:inline-block;border:none;cursor:pointer;text-decoration:none;font-weight:700;font-size:16px;padding:14px 26px;border-radius:999px;transition:transform .08s ease}
+  .btn:active{transform:scale(.97)}
+  .btn-primary{background:var(--green);color:#fff;box-shadow:0 8px 20px rgba(31,157,99,.35)}
+  .btn-ghost{background:var(--card);color:var(--ink);border:2px solid var(--line)}
+  .note{color:var(--muted);font-size:13px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:28px 0}
+  .feature{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
+  .feature h3{margin:8px 0 6px;font-size:18px}
+  .feature p{margin:0;color:var(--muted);font-size:15px}
+  .icon{width:44px;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:22px;background:#fff1d6}
+  section.tool{display:none;background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:26px;margin:22px 0}
+  section.tool.show{display:block}
+  section.tool h2{margin:0 0 4px;font-size:26px}
+  section.tool .desc{color:var(--muted);margin:0 0 18px}
+  .fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+  label{display:block;font-weight:700;font-size:14px;margin-bottom:6px}
+  input,select,textarea{width:100%;padding:12px 14px;border:2px solid var(--line);border-radius:12px;font-size:16px;font-family:inherit;background:#fffdf8;color:var(--ink)}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--green)}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 2px}
+  .chip{border:2px solid var(--line);background:#fffdf8;color:var(--ink);padding:8px 16px;border-radius:999px;font-size:14px;font-weight:600;cursor:pointer}
+  .chip.active{background:var(--orange);border-color:var(--orange);color:#fff}
+  .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+  .output{margin-top:18px;background:#2b2118;color:#fff3dd;border-radius:14px;padding:18px;white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14.5px;line-height:1.6;display:none}
+  .output.show{display:block}
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin:20px 0 6px}
+  .step{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+  .step .num{width:34px;height:34px;border-radius:50%;background:var(--green);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
+  .step h3{margin:10px 0 4px}
+  .step p{margin:0;color:var(--muted);font-size:15px}
+  h2.section-title{font-size:30px;margin:44px 0 6px;text-align:center}
+  p.section-sub{color:var(--muted);text-align:center;margin:0 auto;max-width:640px}
+  .jasa{background:linear-gradient(135deg,#157347,#1f9d63);color:#fff;border-radius:22px;padding:30px;margin:26px 0;text-align:center;box-shadow:var(--shadow)}
+  .jasa h2{margin:0 0 8px;font-size:28px}
+  .jasa p{margin:0 auto 18px;max-width:620px;color:#dff5e8}
+  .jasa .btn{background:#fff;color:var(--green-dark)}
+  .price{font-size:20px;font-weight:800;color:var(--gold)}
+  details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin:10px 0}
+  summary{font-weight:700;cursor:pointer}
+  details p{color:var(--muted);margin:10px 0 2px}
+  footer{border-top:1px solid var(--line);margin-top:50px;padding:28px 0 40px;color:var(--muted);font-size:14px;text-align:center}
+  footer a{margin:0 8px}
+  #toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:12px 22px;border-radius:999px;font-weight:600;font-size:15px;opacity:0;pointer-events:none;transition:all .25s ease;z-index:50;max-width:90vw;text-align:center}
+  #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  @media (max-width:560px){
+    nav{margin-left:0}
+    section.tool{padding:20px 16px}
+    .btn{width:100%;text-align:center}
+    .cta .btn{width:auto}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#" id="logoHome"><span class="coin">Rp</span>YoCuan</a>
+    <nav id="mainNav">
+      <button type="button" data-target="tool-hook" class="active">Hook &amp; Caption</button>
+      <button type="button" data-target="tool-prompt">Prompt Video AI</button>
+      <button type="button" data-target="tool-clip">Rencana Clip</button>
+      <button type="button" data-target="tool-komisi">Kalkulator Komisi</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="hero">
+    <span class="pill">Gratis &middot; tanpa daftar &middot; langsung di browser</span>
+    <h1>Dari foto produk jadi konten <span class="hl">siap posting</span></h1>
+    <p class="sub">YoCuan membantu kreator affiliate dan penjual online Indonesia membuat hook, caption, prompt video AI, dan rencana clip vertikal — tanpa kamera mahal, tanpa langganan besar di awal.</p>
+    <div class="cta">
+      <button type="button" class="btn btn-primary" data-goto="tool-hook">Mulai buat hook</button>
+      <a class="btn btn-ghost" href="https://fastwork.id/user/yocuan/ai-video-12224767" target="_blank" rel="noopener">Dibuatkan video sekalian</a>
+    </div>
+    <p class="note">Tool di halaman ini berjalan 100% di perangkatmu. Data yang kamu ketik tidak dikirim ke mana pun.</p>
+  </div>
+
+  <div class="grid">
+    <div class="feature">
+      <div class="icon">🎣</div>
+      <h3>Hook 3 detik pertama</h3>
+      <p>Lima pilihan kalimat pembuka plus caption lengkap dengan pengungkapan affiliate yang jujur.</p>
+    </div>
+    <div class="feature">
+      <div class="icon">🎬</div>
+      <h3>Prompt video AI</h3>
+      <p>Prompt bahasa Inggris siap tempel untuk generator video AI, lengkap dengan negative prompt.</p>
+    </div>
+    <div class="feature">
+      <div class="icon">✂️</div>
+      <h3>Rencana clip vertikal</h3>
+      <p>Pecah video panjang jadi daftar potongan 30–60 detik dengan penanda waktu yang rapi.</p>
+    </div>
+    <div class="feature">
+      <div class="icon">🧮</div>
+      <h3>Hitungan komisi</h3>
+      <p>Tahu persis berapa komisi per penjualan dan berapa penjualan untuk mencapai targetmu.</p>
+    </div>
+  </div>
+
+  <!-- TOOL 1: HOOK & CAPTION -->
+  <section class="tool show" id="tool-hook">
+    <h2>🎣 Hook &amp; Caption Affiliate</h2>
+    <p class="desc">Isi produkmu, dapatkan 5 hook dan 1 caption siap salin untuk TikTok, Reels, atau Shorts.</p>
+    <div class="fields">
+      <div>
+        <label for="hk-produk">Nama produk</label>
+        <input id="hk-produk" type="text" placeholder="cth: Tumbler stainless 900ml" autocomplete="off">
+      </div>
+      <div>
+        <label for="hk-masalah">Masalah yang diselesaikan</label>
+        <input id="hk-masalah" type="text" placeholder="cth: es cepat cair di perjalanan" autocomplete="off">
+      </div>
+      <div>
+        <label for="hk-manfaat">Manfaat utama</label>
+        <input id="hk-manfaat" type="text" placeholder="cth: dingin sampai 12 jam" autocomplete="off">
+      </div>
+      <div>
+        <label for="hk-harga">Harga (boleh kosong)</label>
+        <input id="hk-harga" type="text" placeholder="cth: Rp89.000" autocomplete="off">
+      </div>
+    </div>
+    <label style="margin-top:16px">Gaya bahasa</label>
+    <div class="chips" id="hk-gaya">
+      <button type="button" class="chip active" data-value="santai">Santai</button>
+      <button type="button" class="chip" data-value="penasaran">Bikin penasaran</button>
+      <button type="button" class="chip" data-value="jujur">Review jujur</button>
+    </div>
+    <div class="actions">
+      <button type="button" class="btn btn-primary" id="hk-generate">Buatkan hook &amp; caption</button>
+      <button type="button" class="btn btn-ghost" id="hk-copy">Salin hasil</button>
+    </div>
+    <pre class="output" id="hk-output"></pre>
+  </section>
+
+  <!-- TOOL 2: PROMPT VIDEO AI -->
+  <section class="tool" id="tool-prompt">
+    <h2>🎬 Pembuat Prompt Video AI</h2>
+    <p class="desc">Susun prompt video vertikal 9:16 dalam bahasa Inggris, siap ditempel ke generator video AI favoritmu.</p>
+    <div class="fields">
+      <div>
+        <label for="pr-produk">Produk / subjek utama</label>
+        <input id="pr-produk" type="text" placeholder="cth: a pastel pink insulated tumbler" autocomplete="off">
+      </div>
+      <div>
+        <label for="pr-aksi">Aksi / gerakan</label>
+        <input id="pr-aksi" type="text" placeholder="cth: ice cubes dropping in, condensation forming" autocomplete="off">
+      </div>
+      <div>
+        <label for="pr-latar">Latar tempat</label>
+        <input id="pr-latar" type="text" placeholder="cth: bright cozy kitchen, morning sunlight" autocomplete="off">
+      </div>
+    </div>
+    <label style="margin-top:16px">Gaya visual</label>
+    <div class="chips" id="pr-gaya">
+      <button type="button" class="chip active" data-value="photorealistic product commercial, ultra detailed">Realistis iklan</button>
+      <button type="button" class="chip" data-value="cozy anime style, soft pastel colors, warm lighting">Anime cozy</button>
+      <button type="button" class="chip" data-value="clean minimal studio shot, soft shadows, premium look">Studio minimalis</button>
+      <button type="button" class="chip" data-value="handheld UGC style, natural light, authentic review feel">UGC natural</button>
+    </div>
+    <label style="margin-top:16px">Gerakan kamera</label>
+    <div class="chips" id="pr-kamera">
+      <button type="button" class="chip active" data-value="slow push-in camera movement">Push-in pelan</button>
+      <button type="button" class="chip" data-value="smooth orbiting camera movement">Mengorbit</button>
+      <button type="button" class="chip" data-value="static tripod shot with subtle zoom">Statis + zoom</button>
+      <button type="button" class="chip" data-value="dynamic top-down flat lay movement">Top-down</button>
+    </div>
+    <div class="actions">
+      <button type="button" class="btn btn-primary" id="pr-generate">Buatkan prompt</button>
+      <button type="button" class="btn btn-ghost" id="pr-copy">Salin hasil</button>
+    </div>
+    <pre class="output" id="pr-output"></pre>
+  </section>
+
+  <!-- TOOL 3: RENCANA CLIP -->
+  <section class="tool" id="tool-clip">
+    <h2>✂️ Perencana Clip Vertikal</h2>
+    <p class="desc">Masukkan durasi video panjangmu, dapatkan daftar potongan dengan penanda waktu untuk dijadikan clip 9:16.</p>
+    <div class="fields">
+      <div>
+        <label for="cl-durasi">Durasi video (menit)</label>
+        <input id="cl-durasi" type="number" min="1" max="600" step="1" placeholder="cth: 30">
+      </div>
+      <div>
+        <label for="cl-topik">Topik video (boleh kosong)</label>
+        <input id="cl-topik" type="text" placeholder="cth: review skincare pemula" autocomplete="off">
+      </div>
+    </div>
+    <label style="margin-top:16px">Panjang tiap clip</label>
+    <div class="chips" id="cl-panjang">
+      <button type="button" class="chip" data-value="30">30 detik</button>
+      <button type="button" class="chip active" data-value="45">45 detik</button>
+      <button type="button" class="chip" data-value="60">60 detik</button>
+    </div>
+    <div class="actions">
+      <button type="button" class="btn btn-primary" id="cl-generate">Buatkan rencana clip</button>
+      <button type="button" class="btn btn-ghost" id="cl-copy">Salin hasil</button>
+    </div>
+    <pre class="output" id="cl-output"></pre>
+  </section>
+
+  <!-- TOOL 4: KALKULATOR KOMISI -->
+  <section class="tool" id="tool-komisi">
+    <h2>🧮 Kalkulator Komisi Affiliate</h2>
+    <p class="desc">Hitung komisi per penjualan dan berapa penjualan yang kamu butuhkan untuk mencapai target penghasilan.</p>
+    <div class="fields">
+      <div>
+        <label for="km-harga">Harga produk (Rp)</label>
+        <input id="km-harga" type="number" min="0" step="500" placeholder="cth: 89000">
+      </div>
+      <div>
+        <label for="km-persen">Komisi (%)</label>
+        <input id="km-persen" type="number" min="0" max="100" step="0.5" placeholder="cth: 10">
+      </div>
+      <div>
+        <label for="km-target">Target penghasilan (Rp)</label>
+        <input id="km-target" type="number" min="0" step="50000" value="1000000">
+      </div>
+    </div>
+    <div class="actions">
+      <button type="button" class="btn btn-primary" id="km-generate">Hitung komisiku</button>
+      <button type="button" class="btn btn-ghost" id="km-copy">Salin hasil</button>
+    </div>
+    <pre class="output" id="km-output"></pre>
+  </section>
+
+  <h2 class="section-title">Cara pakainya</h2>
+  <p class="section-sub">Tiga langkah, tidak perlu daftar, tidak perlu kartu kredit.</p>
+  <div class="steps">
+    <div class="step">
+      <div class="num">1</div>
+      <h3>Pilih tool di atas</h3>
+      <p>Hook &amp; caption untuk mulai, prompt video kalau kamu sudah punya generator AI.</p>
+    </div>
+    <div class="step">
+      <div class="num">2</div>
+      <h3>Isi produkmu</h3>
+      <p>Cukup nama produk, masalah pembeli, dan manfaat utamanya. Semakin spesifik, semakin bagus hasilnya.</p>
+    </div>
+    <div class="step">
+      <div class="num">3</div>
+      <h3>Salin &amp; posting</h3>
+      <p>Tempel ke videomu, tambahkan tautan affiliate, lalu evaluasi dari data posting berikutnya.</p>
+    </div>
+  </div>
+
+  <div class="jasa">
+    <h2>Mau videonya dibuatkan sekalian?</h2>
+    <p>Kirim foto produkmu, kami buatkan video affiliate vertikal siap posting lengkap dengan hook dan caption. Mulai <span class="price">Rp100.000</span> per video, pengerjaan 2–4 hari.</p>
+    <a class="btn" href="https://fastwork.id/user/yocuan/ai-video-12224767" target="_blank" rel="noopener">Lihat jasa YoCuan di Fastwork</a>
+  </div>
+
+  <h2 class="section-title">Sering ditanyakan</h2>
+  <p class="section-sub">&nbsp;</p>
+  <details>
+    <summary>Apakah YoCuan benar-benar gratis?</summary>
+    <p>Tool di halaman ini gratis dan berjalan langsung di browsermu. Layanan generate video AI asli dan pembayaran kredit sedang disiapkan dan belum aktif — kami akan mengumumkannya secara terbuka saat sudah siap, tanpa janji unlimited.</p>
+  </details>
+  <details>
+    <summary>Apakah data produkku disimpan?</summary>
+    <p>Tidak. Halaman ini tidak mengirim data ke server mana pun. Semua yang kamu ketik hanya diproses di perangkatmu dan hilang saat halaman ditutup.</p>
+  </details>
+  <details>
+    <summary>Bolehkah hasil hook dan caption dipakai untuk jualan?</summary>
+    <p>Boleh, silakan. Pastikan klaim produkmu jujur dan sesuai kenyataan, dan cantumkan pengungkapan affiliate bila kamu memakai tautan komisi.</p>
+  </details>
+  <details>
+    <summary>Di mana saya bisa mengikuti perkembangan YoCuan?</summary>
+    <p>Catatan membangun YoCuan dari nol rupiah ditulis terbuka di blog kami. Tautannya ada di bagian bawah halaman ini.</p>
+  </details>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong>YoCuan</strong> — tool konten untuk kreator affiliate &amp; penjual online Indonesia.</p>
+    <p>
+      <a href="https://yocuan.blogspot.com/" target="_blank" rel="noopener">Blog YoCuan</a> &middot;
+      <a href="https://fastwork.id/user/yocuan/ai-video-12224767" target="_blank" rel="noopener">Jasa video di Fastwork</a>
+    </p>
+    <p class="note">Pembayaran asli &amp; generate Video AI berbayar belum aktif. Halaman ini adalah versi gratis yang berjalan di browser.</p>
+  </div>
+</footer>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  var toastTimer = null;
+  function toast(msg){
+    var el = document.getElementById("toast");
+    el.textContent = msg;
+    el.className = "show";
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ el.className = ""; }, 2600);
+  }
+
+  function val(id){ return document.getElementById(id).value.trim(); }
+
+  function showOutput(id, text){
+    var el = document.getElementById(id);
+    el.textContent = text;
+    el.className = "output show";
+  }
+
+  function copyText(text, okMsg){
+    if (!text) { toast("Buat hasilnya dulu, baru disalin ya."); return; }
+    function done(){ toast(okMsg || "Hasil tersalin. Tinggal tempel!"); }
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); done(); }
+      catch(e){ toast("Gagal menyalin otomatis. Blok teksnya lalu salin manual ya."); }
+      document.body.removeChild(ta);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, fallback);
+    } else { fallback(); }
+  }
+
+  /* ---------- Navigasi tool (klik langsung, tanpa bergantung hash) ---------- */
+  function showTool(id){
+    var sections = document.querySelectorAll("section.tool");
+    for (var i = 0; i < sections.length; i++) {
+      sections[i].className = "tool" + (sections[i].id === id ? " show" : "");
+    }
+    var buttons = document.querySelectorAll("#mainNav button");
+    for (var j = 0; j < buttons.length; j++) {
+      buttons[j].className = (buttons[j].getAttribute("data-target") === id) ? "active" : "";
+    }
+  }
+
+  var navButtons = document.querySelectorAll("#mainNav button");
+  for (var n = 0; n < navButtons.length; n++) {
+    (function(btn){
+      btn.addEventListener("click", function(){
+        showTool(btn.getAttribute("data-target"));
+        document.getElementById(btn.getAttribute("data-target")).scrollIntoView({behavior:"smooth", block:"start"});
+      });
+    })(navButtons[n]);
+  }
+
+  var gotoButtons = document.querySelectorAll("[data-goto]");
+  for (var g = 0; g < gotoButtons.length; g++) {
+    (function(btn){
+      btn.addEventListener("click", function(){
+        var id = btn.getAttribute("data-goto");
+        showTool(id);
+        document.getElementById(id).scrollIntoView({behavior:"smooth", block:"start"});
+      });
+    })(gotoButtons[g]);
+  }
+
+  document.getElementById("logoHome").addEventListener("click", function(e){
+    e.preventDefault();
+    window.scrollTo({top:0, behavior:"smooth"});
+  });
+
+  /* ---------- Chip pilihan tunggal ---------- */
+  function chipValue(groupId){
+    var active = document.querySelector("#" + groupId + " .chip.active");
+    return active ? active.getAttribute("data-value") : "";
+  }
+  function initChips(groupId){
+    var chips = document.querySelectorAll("#" + groupId + " .chip");
+    for (var i = 0; i < chips.length; i++) {
+      (function(chip){
+        chip.addEventListener("click", function(){
+          for (var k = 0; k < chips.length; k++) chips[k].className = "chip";
+          chip.className = "chip active";
+        });
+      })(chips[i]);
+    }
+  }
+  ["hk-gaya","pr-gaya","pr-kamera","cl-panjang"].forEach(initChips);
+
+  /* ---------- Tool 1: Hook & Caption ---------- */
+  function generateHook(){
+    var produk  = val("hk-produk");
+    var masalah = val("hk-masalah");
+    var manfaat = val("hk-manfaat");
+    var harga   = val("hk-harga");
+    var gaya    = chipValue("hk-gaya");
+
+    if (!produk)  { toast("Isi nama produknya dulu ya.");  document.getElementById("hk-produk").focus();  return; }
+    if (!masalah) { toast("Isi masalah yang diselesaikan produk ini."); document.getElementById("hk-masalah").focus(); return; }
+    if (!manfaat) { toast("Isi manfaat utamanya dulu ya."); document.getElementById("hk-manfaat").focus(); return; }
+
+    var hooks = [];
+    if (gaya === "penasaran") {
+      hooks = [
+        "Berhenti scroll. Kalau kamu masih ngalamin " + masalah + ", lihat ini dulu.",
+        "Kenapa baru sekarang aku tahu soal " + produk + "?",
+        "Yang jualan nggak akan bilang ini soal " + masalah + "…",
+        "Coba tebak, berapa lama " + produk + " ini bertahan? Jawabannya bikin kaget.",
+        "3 detik ini bisa menyelamatkan kamu dari " + masalah + "."
+      ];
+    } else if (gaya === "jujur") {
+      hooks = [
+        "Review jujur " + produk + ": ini plus minusnya setelah kupakai sendiri.",
+        "Aku beli " + produk + " pakai uang sendiri. Worth it atau nggak?",
+        "Nggak disponsori. Ini pengalaman asliku pakai " + produk + ".",
+        "Sebelum beli " + produk + ", dengar dulu kekurangannya.",
+        "Satu minggu pakai " + produk + ", ini yang benar-benar terasa: " + manfaat + "."
+      ];
+    } else {
+      hooks = [
+        "POV: akhirnya nemu solusi buat " + masalah + ".",
+        "Capek sama " + masalah + "? Sama, sampai aku coba " + produk + " ini.",
+        "Ini " + produk + " yang bikin hariku jauh lebih gampang.",
+        "Kalau kamu sering " + masalah + ", video ini buat kamu.",
+        "Nggak nyangka, " + produk + " semurah ini bisa " + manfaat + "."
+      ];
+    }
+
+    var caption = "Lagi cari solusi buat " + masalah + "? Aku pakai " + produk + " dan yang paling terasa: " + manfaat + ".";
+    if (harga) caption += " Harganya " + harga + ", menurutku sepadan buat dipakai harian.";
+    caption += "\n\nCek detail dan stoknya di tautan produk ya. Harga dan promo bisa berubah sewaktu-waktu.";
+    caption += "\n\n#affiliate #racunproduk #reviewjujur #belanjaonline #rekomendasiproduk";
+    caption += "\n\nCatatan: tautan produk adalah tautan affiliate. Kalau kamu membeli lewat tautan itu, aku bisa mendapat komisi tanpa biaya tambahan untukmu.";
+
+    var text = "5 PILIHAN HOOK (pilih satu untuk 3 detik pertama):\n";
+    for (var i = 0; i < hooks.length; i++) text += (i + 1) + ". " + hooks[i] + "\n";
+    text += "\nCAPTION SIAP POSTING:\n" + caption;
+    showOutput("hk-output", text);
+    toast("Hook & caption jadi. Pilih hook favoritmu!");
+  }
+  document.getElementById("hk-generate").addEventListener("click", generateHook);
+  document.getElementById("hk-copy").addEventListener("click", function(){
+    copyText(document.getElementById("hk-output").textContent);
+  });
+
+  /* ---------- Tool 2: Prompt Video AI ---------- */
+  function generatePrompt(){
+    var produk = val("pr-produk");
+    var aksi   = val("pr-aksi");
+    var latar  = val("pr-latar");
+    var gaya   = chipValue("pr-gaya");
+    var kamera = chipValue("pr-kamera");
+
+    if (!produk) { toast("Isi produk / subjek utamanya dulu ya."); document.getElementById("pr-produk").focus(); return; }
+    if (!aksi)   { toast("Isi aksi atau gerakannya dulu ya.");     document.getElementById("pr-aksi").focus();   return; }
+    if (!latar)  { toast("Isi latar tempatnya dulu ya.");          document.getElementById("pr-latar").focus();  return; }
+
+    var prompt = "Vertical 9:16 video, " + produk + ", " + aksi + ", set in " + latar + ". " +
+      gaya + ", " + kamera + ", soft natural lighting, sharp focus on the product, " +
+      "clean composition with empty space at the top for text overlay, 5 seconds, smooth motion, no text, no watermark.";
+
+    var negative = "blurry, deformed product, extra fingers, distorted logo, unreadable text, watermark, low quality, shaky camera, oversaturated";
+
+    var text = "PROMPT (tempel ke generator video AI):\n" + prompt +
+      "\n\nNEGATIVE PROMPT (bila generator mendukung):\n" + negative +
+      "\n\nTips: pakai foto produk asli sebagai gambar awal (image-to-video) supaya bentuk dan warna produk tetap akurat. Periksa hasil sebelum posting, jangan klaim yang tidak terlihat di video.";
+    showOutput("pr-output", text);
+    toast("Prompt jadi. Tinggal tempel ke generator video AI!");
+  }
+  document.getElementById("pr-generate").addEventListener("click", generatePrompt);
+  document.getElementById("pr-copy").addEventListener("click", function(){
+    copyText(document.getElementById("pr-output").textContent);
+  });
+
+  /* ---------- Tool 3: Rencana Clip ---------- */
+  function fmtTime(totalSeconds){
+    var m = Math.floor(totalSeconds / 60);
+    var s = totalSeconds % 60;
+    return (m < 10 ? "0" : "") + m + ":" + (s < 10 ? "0" : "") + s;
+  }
+  function generateClip(){
+    var menit   = parseFloat(document.getElementById("cl-durasi").value);
+    var topik   = val("cl-topik");
+    var panjang = parseInt(chipValue("cl-panjang"), 10) || 45;
+
+    if (!menit || menit < 1) { toast("Isi durasi video dalam menit ya."); document.getElementById("cl-durasi").focus(); return; }
+    if (menit > 600) { toast("Durasi maksimal 600 menit untuk rencana ini."); return; }
+
+    var totalDetik = Math.round(menit * 60);
+    var jumlah = Math.floor(totalDetik / panjang);
+    if (jumlah < 1) { toast("Videomu lebih pendek dari satu clip. Kecilkan panjang clip-nya."); return; }
+
+    var tampil = Math.min(jumlah, 20);
+    var text = "RENCANA CLIP" + (topik ? " — " + topik : "") + "\n";
+    text += "Durasi video: " + menit + " menit | Panjang clip: " + panjang + " detik | Total potongan: " + jumlah + "\n\n";
+    for (var i = 0; i < tampil; i++) {
+      var mulai = i * panjang;
+      var selesai = Math.min(mulai + panjang, totalDetik);
+      text += "Clip " + (i + 1) + ": " + fmtTime(mulai) + " – " + fmtTime(selesai) +
+        "  |  Hook: __________  |  Judul: __________\n";
+    }
+    if (jumlah > tampil) text += "… dan " + (jumlah - tampil) + " potongan berikutnya dengan pola yang sama.\n";
+    text += "\nCara memilih: jangan posting semuanya. Tandai potongan yang punya momen kuat (kejutan, tips padat, emosi, atau jawaban atas pertanyaan umum), beri hook teks besar di 3 detik pertama, subtitle, dan jaga teks di zona aman tengah layar. Pastikan kamu berhak memakai video sumbernya.";
+    showOutput("cl-output", text);
+    toast("Rencana clip jadi. Tandai momen terkuatnya!");
+  }
+  document.getElementById("cl-generate").addEventListener("click", generateClip);
+  document.getElementById("cl-copy").addEventListener("click", function(){
+    copyText(document.getElementById("cl-output").textContent);
+  });
+
+  /* ---------- Tool 4: Kalkulator Komisi ---------- */
+  function rupiah(n){
+    return "Rp" + Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+  }
+  function generateKomisi(){
+    var harga  = parseFloat(document.getElementById("km-harga").value);
+    var persen = parseFloat(document.getElementById("km-persen").value);
+    var target = parseFloat(document.getElementById("km-target").value);
+
+    if (!harga || harga <= 0)   { toast("Isi harga produknya dulu ya."); document.getElementById("km-harga").focus(); return; }
+    if (!persen || persen <= 0) { toast("Isi persen komisinya dulu ya."); document.getElementById("km-persen").focus(); return; }
+    if (persen > 100)           { toast("Komisi tidak bisa lebih dari 100%."); return; }
+    if (!target || target <= 0) target = 1000000;
+
+    var perPenjualan = harga * persen / 100;
+    var butuh = Math.ceil(target / perPenjualan);
+    var perHari = Math.ceil(butuh / 30);
+
+    var text = "HASIL HITUNGAN KOMISI\n" +
+      "Harga produk: " + rupiah(harga) + "\n" +
+      "Komisi: " + persen + "%\n" +
+      "Komisi per penjualan: " + rupiah(perPenjualan) + "\n\n" +
+      "Target: " + rupiah(target) + "\n" +
+      "Penjualan yang dibutuhkan: " + butuh + " penjualan\n" +
+      "Setara kira-kira: " + perHari + " penjualan per hari selama 30 hari\n\n" +
+      "Ingat: ini hitungan kasar sebelum pajak, pembatalan, dan retur. Komisi sebenarnya mengikuti aturan platform affiliate yang kamu pakai.";
+    showOutput("km-output", text);
+    toast("Hitungan jadi. Semangat mengejar targetnya!");
+  }
+  document.getElementById("km-generate").addEventListener("click", generateKomisi);
+  document.getElementById("km-copy").addEventListener("click", function(){
+    copyText(document.getElementById("km-output").textContent);
+  });
+
+})();
+</script>
+</body>
+</html>
