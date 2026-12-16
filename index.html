@@ -98,9 +98,87 @@
     .btn{width:100%;text-align:center}
     .cta .btn{width:auto}
   }
+
+  /* ===== Tema cozy ala game anime (seperti versi Space) ===== */
+  :root{
+    --sky1:#ffe9f3; --sky2:#fff6e3; --sky3:#e3f6ff;
+    --card:#fffdf7; --line:#f3d9b8; --radius:22px;
+    --shadow:0 14px 34px rgba(180,110,60,.16);
+  }
+  html[data-time="siang"]{--sky1:#dff3ff;--sky2:#fffbe8;--sky3:#e8fff1}
+  html[data-time="sore"]{--sky1:#ffd9c2;--sky2:#ffeef0;--sky3:#fff3d6;--card:#fffaf2}
+  html[data-time="malam"]{
+    --sky1:#1c2440;--sky2:#2a2a4d;--sky3:#17352e;
+    --bg:#171c2e;--card:#232942;--ink:#f4ecdc;--muted:#b9b3cf;
+    --line:#3d4470;--input:#1b2138;--header:rgba(23,28,46,.92);
+    --shadow:0 14px 34px rgba(0,0,0,.45);
+  }
+  html[data-time="malam"] .pill{background:#1d3a2c;color:#9fe3bd;border-color:#2c5c44}
+  html[data-time="malam"] .icon{background:#333a63}
+  html[data-time="malam"] .output{background:#10142a;color:#ffe9c4}
+  body{background:linear-gradient(180deg,var(--sky1) 0%,var(--sky2) 45%,var(--sky3) 100%);background-attachment:fixed;min-height:100vh}
+  .sky{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+  .cloud{position:absolute;background:rgba(255,255,255,.75);border-radius:999px;filter:blur(1px)}
+  html[data-time="malam"] .cloud{background:rgba(255,255,255,.10)}
+  .cloud::before,.cloud::after{content:"";position:absolute;background:inherit;border-radius:50%}
+  .cloud.c1{width:150px;height:44px;top:70px;left:-40px;animation:drift 70s linear infinite}
+  .cloud.c1::before{width:70px;height:70px;top:-34px;left:24px}
+  .cloud.c1::after{width:50px;height:50px;top:-22px;left:78px}
+  .cloud.c2{width:110px;height:34px;top:170px;right:-30px;animation:drift 95s linear infinite reverse}
+  .cloud.c2::before{width:54px;height:54px;top:-26px;left:18px}
+  .cloud.c2::after{width:40px;height:40px;top:-16px;left:58px}
+  @keyframes drift{from{transform:translateX(0)}to{transform:translateX(120vw)}}
+  .petal{position:absolute;top:-24px;width:14px;height:14px;background:#ffb7d1;border-radius:80% 0 80% 0;opacity:.85;animation:fall linear infinite}
+  html[data-time="malam"] .petal{background:#ff9ec4;opacity:.55}
+  @keyframes fall{
+    0%{transform:translateY(0) translateX(0) rotate(0deg)}
+    50%{transform:translateY(55vh) translateX(36px) rotate(180deg)}
+    100%{transform:translateY(112vh) translateX(-14px) rotate(360deg)}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .cloud,.petal,.mascot svg{animation:none !important}
+    html{scroll-behavior:auto}
+  }
+  header,main,footer{position:relative;z-index:1}
+  header{border-bottom:3px solid var(--line)}
+  nav button{border:2px solid var(--line);border-radius:999px;box-shadow:0 3px 0 var(--line)}
+  nav button:active{transform:translateY(2px);box-shadow:none}
+  .hero-card{background:var(--card);border:3px solid var(--line);border-radius:28px;box-shadow:var(--shadow);padding:30px 26px;margin-top:26px;position:relative}
+  .hero-card::before{content:"✦";position:absolute;top:14px;left:20px;color:var(--gold);font-size:20px}
+  .hero-card::after{content:"✦";position:absolute;bottom:14px;right:20px;color:#ffb7d1;font-size:20px}
+  .mascot{display:flex;flex-direction:column;align-items:center;gap:6px;margin-bottom:6px}
+  .mascot svg{width:128px;height:128px;animation:bob 3.2s ease-in-out infinite;filter:drop-shadow(0 10px 14px rgba(180,110,60,.30))}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+  .bubble{background:var(--input);border:2px solid var(--line);border-radius:18px;padding:10px 18px;font-weight:600;max-width:520px;position:relative}
+  .bubble::before{content:"";position:absolute;top:-11px;left:50%;margin-left:-8px;border:8px solid transparent;border-bottom-color:var(--line);border-top:0}
+  .hud{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+  .hud span{background:var(--input);border:2px solid var(--line);border-radius:999px;padding:5px 14px;font-size:13px;font-weight:800}
+  .feature,section.tool,.step,details{border:3px solid var(--line);border-radius:24px}
+  section.tool h2{display:inline-block;background:linear-gradient(90deg,#ffe3ec,#fff3d6);border:2px solid var(--line);border-radius:999px;padding:6px 20px}
+  html[data-time="malam"] section.tool h2{background:linear-gradient(90deg,#333a63,#1d3a2c)}
+  .btn{border:2px solid transparent;box-shadow:0 4px 0 rgba(0,0,0,.14)}
+  .btn:active{transform:translateY(3px);box-shadow:none}
+  .btn-ghost{border-color:var(--line)}
+  .chip{box-shadow:0 3px 0 var(--line)}
+  .chip:active{transform:translateY(2px);box-shadow:none}
+  .step .num{box-shadow:0 3px 0 rgba(0,0,0,.18)}
+  .jasa{border:3px solid #0f5c36}
 </style>
 </head>
 <body>
+
+<div class="sky" aria-hidden="true">
+  <div class="cloud c1"></div>
+  <div class="cloud c2"></div>
+  <span class="petal" style="left:6%;animation-duration:11s;animation-delay:0s"></span>
+  <span class="petal" style="left:16%;animation-duration:14s;animation-delay:3s"></span>
+  <span class="petal" style="left:28%;animation-duration:10s;animation-delay:6s"></span>
+  <span class="petal" style="left:42%;animation-duration:15s;animation-delay:1.5s"></span>
+  <span class="petal" style="left:55%;animation-duration:12s;animation-delay:4.5s"></span>
+  <span class="petal" style="left:67%;animation-duration:16s;animation-delay:7.5s"></span>
+  <span class="petal" style="left:78%;animation-duration:11.5s;animation-delay:2.2s"></span>
+  <span class="petal" style="left:89%;animation-duration:13.5s;animation-delay:5.4s"></span>
+</div>
 
 <header>
   <div class="wrap bar">
@@ -117,6 +195,28 @@
 <main class="wrap">
 
   <div class="hero">
+   <div class="hero-card">
+    <div class="mascot" aria-hidden="true">
+      <svg viewBox="0 0 160 160" role="img" aria-label="Cuan, maskot YoCuan">
+        <path d="M46 44 L34 14 L66 30 Z" fill="#f5b921" stroke="#d9930d" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M114 44 L126 14 L94 30 Z" fill="#f5b921" stroke="#d9930d" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M48 38 L42 24 L58 32 Z" fill="#ffb7d1"/>
+        <path d="M112 38 L118 24 L102 32 Z" fill="#ffb7d1"/>
+        <circle cx="80" cy="88" r="58" fill="#ffc53d" stroke="#d9930d" stroke-width="6"/>
+        <circle cx="80" cy="88" r="47" fill="none" stroke="#ffe29a" stroke-width="4"/>
+        <path d="M80 34 C80 24 84 18 92 14 C92 24 88 31 80 34 Z" fill="#1f9d63"/>
+        <path d="M80 34 C80 25 76 19 68 16 C68 26 72 32 80 34 Z" fill="#35c47e"/>
+        <circle cx="60" cy="84" r="6" fill="#4a3200"/>
+        <circle cx="100" cy="84" r="6" fill="#4a3200"/>
+        <circle cx="62" cy="82" r="2" fill="#fff"/>
+        <circle cx="102" cy="82" r="2" fill="#fff"/>
+        <ellipse cx="46" cy="100" rx="9" ry="6" fill="#ff9ec4" opacity=".8"/>
+        <ellipse cx="114" cy="100" rx="9" ry="6" fill="#ff9ec4" opacity=".8"/>
+        <path d="M72 100 Q80 108 88 100" fill="none" stroke="#4a3200" stroke-width="4" stroke-linecap="round"/>
+        <text x="80" y="132" font-size="19" font-weight="900" text-anchor="middle" fill="#7a5200" font-family="Arial">Rp</text>
+      </svg>
+      <div class="bubble">Halo! Aku <strong>Cuan</strong> 🪙 Yuk buat konten pertamamu hari ini.</div>
+    </div>
     <span class="pill">Gratis &middot; tanpa daftar &middot; langsung di browser</span>
     <h1>Dari foto produk jadi konten <span class="hl">siap posting</span></h1>
     <p class="sub">YoCuan membantu kreator affiliate dan penjual online Indonesia membuat hook, caption, prompt video AI, dan rencana clip vertikal — tanpa kamera mahal, tanpa langganan besar di awal.</p>
@@ -126,6 +226,12 @@
       <button type="button" class="btn btn-ghost" id="shareBtn">Bagikan YoCuan</button>
     </div>
     <p class="note">Tool di halaman ini berjalan 100% di perangkatmu. Isianmu tersimpan otomatis di perangkat ini saja, tidak dikirim ke mana pun.</p>
+    <div class="hud" aria-label="Status YoCuan">
+      <span>⭐ Mode Gratis</span>
+      <span>🧰 4 Tool Aktif</span>
+      <span id="hudTime">🌸 Selamat datang</span>
+    </div>
+   </div>
   </div>
 
   <div class="grid">
@@ -367,6 +473,19 @@
 <script>
 (function(){
   "use strict";
+
+  /* ---------- Tema mengikuti jam perangkat ---------- */
+  (function applyTimeTheme(){
+    var hour = new Date().getHours();
+    var name, label;
+    if (hour >= 5 && hour < 10)       { name = "pagi";  label = "🌅 Selamat pagi"; }
+    else if (hour >= 10 && hour < 15) { name = "siang"; label = "☀️ Selamat siang"; }
+    else if (hour >= 15 && hour < 18) { name = "sore";  label = "🌇 Selamat sore"; }
+    else                              { name = "malam"; label = "🌙 Selamat malam"; }
+    document.documentElement.setAttribute("data-time", name);
+    var hud = document.getElementById("hudTime");
+    if (hud) hud.textContent = label;
+  })();
 
   var toastTimer = null;
   function toast(msg){
