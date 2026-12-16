@@ -5,18 +5,36 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>YoCuan — Tool Konten untuk Kreator Affiliate &amp; Penjual Online</title>
 <meta name="description" content="YoCuan membantu kreator affiliate dan penjual online Indonesia membuat hook, caption, prompt video AI, rencana clip vertikal, dan hitungan komisi. Gratis, berjalan langsung di browser.">
+<link rel="canonical" href="https://skydzzy.github.io/yocuan/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="YoCuan — Tool Konten untuk Kreator Affiliate &amp; Penjual Online">
+<meta property="og:description" content="Buat hook, caption, prompt video AI, dan rencana clip vertikal. Gratis, tanpa daftar, langsung di browser.">
+<meta property="og:url" content="https://skydzzy.github.io/yocuan/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%23ffc53d' stroke='%23d9930d' stroke-width='6'/%3E%3Ctext x='50' y='63' font-size='34' font-weight='900' text-anchor='middle' fill='%237a5200' font-family='Arial'%3ERp%3C/text%3E%3C/svg%3E">
 <style>
   :root{
     --bg:#fff8ec; --card:#ffffff; --ink:#2b2118; --muted:#7a6a58;
     --green:#1f9d63; --green-dark:#157347; --orange:#ff8a3d; --gold:#ffc53d;
-    --line:#f0e2cc; --radius:18px;
+    --line:#f0e2cc; --radius:18px; --input:#fffdf8; --header:rgba(255,248,236,.94);
     --shadow:0 10px 30px rgba(120,80,20,.10);
   }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#1d1710; --card:#2a2118; --ink:#f7ecd9; --muted:#c4b096;
+      --line:#463723; --input:#241b12; --header:rgba(29,23,16,.94);
+      --shadow:0 10px 30px rgba(0,0,0,.35);
+    }
+    .pill{background:#173d28;color:#9fe3bd;border-color:#245c3c}
+    .icon{background:#3d2f1a}
+    .output{background:#120d08;color:#ffe9c4}
+  }
+  button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
   body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
   a{color:var(--green-dark)}
-  header{position:sticky;top:0;z-index:20;background:rgba(255,248,236,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+  header{position:sticky;top:0;z-index:20;background:var(--header);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
   .wrap{max-width:1080px;margin:0 auto;padding:0 18px}
   .bar{display:flex;align-items:center;gap:14px;padding:12px 0;flex-wrap:wrap}
   .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:22px;text-decoration:none;color:var(--ink)}
@@ -47,10 +65,10 @@
   section.tool .desc{color:var(--muted);margin:0 0 18px}
   .fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
   label{display:block;font-weight:700;font-size:14px;margin-bottom:6px}
-  input,select,textarea{width:100%;padding:12px 14px;border:2px solid var(--line);border-radius:12px;font-size:16px;font-family:inherit;background:#fffdf8;color:var(--ink)}
+  input,select,textarea{width:100%;padding:12px 14px;border:2px solid var(--line);border-radius:12px;font-size:16px;font-family:inherit;background:var(--input);color:var(--ink)}
   input:focus,select:focus,textarea:focus{outline:none;border-color:var(--green)}
   .chips{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 2px}
-  .chip{border:2px solid var(--line);background:#fffdf8;color:var(--ink);padding:8px 16px;border-radius:999px;font-size:14px;font-weight:600;cursor:pointer}
+  .chip{border:2px solid var(--line);background:var(--input);color:var(--ink);padding:8px 16px;border-radius:999px;font-size:14px;font-weight:600;cursor:pointer}
   .chip.active{background:var(--orange);border-color:var(--orange);color:#fff}
   .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
   .output{margin-top:18px;background:#2b2118;color:#fff3dd;border-radius:14px;padding:18px;white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14.5px;line-height:1.6;display:none}
@@ -105,8 +123,9 @@
     <div class="cta">
       <button type="button" class="btn btn-primary" data-goto="tool-hook">Mulai buat hook</button>
       <a class="btn btn-ghost" href="https://fastwork.id/user/yocuan/ai-video-12224767" target="_blank" rel="noopener">Dibuatkan video sekalian</a>
+      <button type="button" class="btn btn-ghost" id="shareBtn">Bagikan YoCuan</button>
     </div>
-    <p class="note">Tool di halaman ini berjalan 100% di perangkatmu. Data yang kamu ketik tidak dikirim ke mana pun.</p>
+    <p class="note">Tool di halaman ini berjalan 100% di perangkatmu. Isianmu tersimpan otomatis di perangkat ini saja, tidak dikirim ke mana pun.</p>
   </div>
 
   <div class="grid">
@@ -162,7 +181,9 @@
     </div>
     <div class="actions">
       <button type="button" class="btn btn-primary" id="hk-generate">Buatkan hook &amp; caption</button>
+      <button type="button" class="btn btn-ghost" id="hk-preset">Coba contoh</button>
       <button type="button" class="btn btn-ghost" id="hk-copy">Salin hasil</button>
+      <button type="button" class="btn btn-ghost" id="hk-download">Unduh .txt</button>
     </div>
     <pre class="output" id="hk-output"></pre>
   </section>
@@ -201,7 +222,9 @@
     </div>
     <div class="actions">
       <button type="button" class="btn btn-primary" id="pr-generate">Buatkan prompt</button>
+      <button type="button" class="btn btn-ghost" id="pr-preset">Coba contoh</button>
       <button type="button" class="btn btn-ghost" id="pr-copy">Salin hasil</button>
+      <button type="button" class="btn btn-ghost" id="pr-download">Unduh .txt</button>
     </div>
     <pre class="output" id="pr-output"></pre>
   </section>
@@ -229,6 +252,7 @@
     <div class="actions">
       <button type="button" class="btn btn-primary" id="cl-generate">Buatkan rencana clip</button>
       <button type="button" class="btn btn-ghost" id="cl-copy">Salin hasil</button>
+      <button type="button" class="btn btn-ghost" id="cl-download">Unduh .txt</button>
     </div>
     <pre class="output" id="cl-output"></pre>
   </section>
@@ -254,9 +278,30 @@
     <div class="actions">
       <button type="button" class="btn btn-primary" id="km-generate">Hitung komisiku</button>
       <button type="button" class="btn btn-ghost" id="km-copy">Salin hasil</button>
+      <button type="button" class="btn btn-ghost" id="km-download">Unduh .txt</button>
     </div>
     <pre class="output" id="km-output"></pre>
   </section>
+
+  <h2 class="section-title">Contoh hasil</h2>
+  <p class="section-sub">Ilustrasi dari produk fiktif, supaya kamu tahu bentuk hasilnya sebelum mencoba.</p>
+  <div class="grid">
+    <div class="feature">
+      <div class="icon">🎣</div>
+      <h3>Hook contoh</h3>
+      <p>“Capek sama es cepat cair di perjalanan? Sama, sampai aku coba tumbler stainless 900ml ini.”</p>
+    </div>
+    <div class="feature">
+      <div class="icon">🎬</div>
+      <h3>Prompt contoh</h3>
+      <p>“Vertical 9:16 video, a pastel pink insulated tumbler, ice cubes dropping in, bright cozy kitchen…”</p>
+    </div>
+    <div class="feature">
+      <div class="icon">🧮</div>
+      <h3>Hitungan contoh</h3>
+      <p>Produk Rp89.000 dengan komisi 10% = Rp8.900 per penjualan. Target Rp1.000.000 butuh 113 penjualan.</p>
+    </div>
+  </div>
 
   <h2 class="section-title">Cara pakainya</h2>
   <p class="section-sub">Tiga langkah, tidak perlu daftar, tidak perlu kartu kredit.</p>
@@ -292,7 +337,7 @@
   </details>
   <details>
     <summary>Apakah data produkku disimpan?</summary>
-    <p>Tidak. Halaman ini tidak mengirim data ke server mana pun. Semua yang kamu ketik hanya diproses di perangkatmu dan hilang saat halaman ditutup.</p>
+    <p>Tidak di server kami. Halaman ini tidak mengirim data ke mana pun. Isianmu hanya tersimpan otomatis di browser perangkatmu sendiri supaya tidak hilang saat halaman dimuat ulang, dan bisa kamu hapus lewat pengaturan browser.</p>
   </details>
   <details>
     <summary>Bolehkah hasil hook dan caption dipakai untuk jualan?</summary>
@@ -310,7 +355,8 @@
     <p><strong>YoCuan</strong> — tool konten untuk kreator affiliate &amp; penjual online Indonesia.</p>
     <p>
       <a href="https://yocuan.blogspot.com/" target="_blank" rel="noopener">Blog YoCuan</a> &middot;
-      <a href="https://fastwork.id/user/yocuan/ai-video-12224767" target="_blank" rel="noopener">Jasa video di Fastwork</a>
+      <a href="https://fastwork.id/user/yocuan/ai-video-12224767" target="_blank" rel="noopener">Jasa video di Fastwork</a> &middot;
+      <a href="https://github.com/skydzzy/yocuan" target="_blank" rel="noopener">Kode di GitHub</a>
     </p>
     <p class="note">Pembayaran asli &amp; generate Video AI berbayar belum aktif. Halaman ini adalah versi gratis yang berjalan di browser.</p>
   </div>
@@ -569,6 +615,92 @@
   document.getElementById("km-copy").addEventListener("click", function(){
     copyText(document.getElementById("km-output").textContent);
   });
+
+  /* ---------- Unduh hasil sebagai .txt ---------- */
+  function downloadText(filename, text){
+    if (!text) { toast("Buat hasilnya dulu, baru diunduh ya."); return; }
+    try {
+      var blob = new Blob([text], {type:"text/plain;charset=utf-8"});
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function(){ URL.revokeObjectURL(url); }, 1000);
+      toast("Hasil terunduh sebagai file teks.");
+    } catch(e) {
+      toast("Unduhan tidak didukung di browser ini. Pakai tombol Salin hasil ya.");
+    }
+  }
+  [["hk-download","hk-output","yocuan-hook-caption.txt"],
+   ["pr-download","pr-output","yocuan-prompt-video.txt"],
+   ["cl-download","cl-output","yocuan-rencana-clip.txt"],
+   ["km-download","km-output","yocuan-hitungan-komisi.txt"]].forEach(function(pair){
+    document.getElementById(pair[0]).addEventListener("click", function(){
+      downloadText(pair[2], document.getElementById(pair[1]).textContent);
+    });
+  });
+
+  /* ---------- Contoh sekali ketuk ---------- */
+  document.getElementById("hk-preset").addEventListener("click", function(){
+    document.getElementById("hk-produk").value = "Tumbler stainless 900ml";
+    document.getElementById("hk-masalah").value = "es cepat cair di perjalanan";
+    document.getElementById("hk-manfaat").value = "dingin sampai 12 jam";
+    document.getElementById("hk-harga").value = "Rp89.000";
+    saveInputs();
+    generateHook();
+  });
+  document.getElementById("pr-preset").addEventListener("click", function(){
+    document.getElementById("pr-produk").value = "a pastel pink insulated tumbler";
+    document.getElementById("pr-aksi").value = "ice cubes dropping in, condensation forming on the surface";
+    document.getElementById("pr-latar").value = "bright cozy kitchen, morning sunlight";
+    saveInputs();
+    generatePrompt();
+  });
+
+  /* ---------- Bagikan YoCuan ---------- */
+  document.getElementById("shareBtn").addEventListener("click", function(){
+    var data = {
+      title: "YoCuan — Tool Konten Gratis",
+      text: "Buat hook, caption, prompt video AI, dan rencana clip vertikal gratis di YoCuan:",
+      url: "https://skydzzy.github.io/yocuan/"
+    };
+    if (navigator.share) {
+      navigator.share(data).catch(function(){});
+    } else {
+      copyText(data.text + " " + data.url, "Link YoCuan tersalin. Tinggal bagikan!");
+    }
+  });
+
+  /* ---------- Simpan isian otomatis di perangkat ---------- */
+  var inputIds = ["hk-produk","hk-masalah","hk-manfaat","hk-harga",
+                  "pr-produk","pr-aksi","pr-latar",
+                  "cl-durasi","cl-topik","km-harga","km-persen","km-target"];
+  function saveInputs(){
+    try {
+      var data = {};
+      inputIds.forEach(function(id){ data[id] = document.getElementById(id).value; });
+      localStorage.setItem("yocuan-inputs", JSON.stringify(data));
+    } catch(e) {}
+  }
+  function restoreInputs(){
+    try {
+      var raw = localStorage.getItem("yocuan-inputs");
+      if (!raw) return;
+      var data = JSON.parse(raw);
+      inputIds.forEach(function(id){
+        if (typeof data[id] === "string" && data[id] !== "") {
+          document.getElementById(id).value = data[id];
+        }
+      });
+    } catch(e) {}
+  }
+  inputIds.forEach(function(id){
+    document.getElementById(id).addEventListener("input", saveInputs);
+  });
+  restoreInputs();
 
 })();
 </script>
